@@ -21,6 +21,13 @@
   }
 }
 
+.blueprint-grid {
+  background-image:
+    linear-gradient(to right, rgba(0, 57, 166, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 57, 166, 0.045) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

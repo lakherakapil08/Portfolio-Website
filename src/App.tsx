@@ -76,10 +76,17 @@ export default function App() {
     }
   };
 
+  const ui = portfolio.uiText;
+
   return (
-    <div className="min-h-screen bg-[#F8F9FA] text-[#111827] flex flex-col">
-      {/* 3-Zone Top Bar Contract */}
-      <header className="sticky top-0 z-40 bg-[#F8F9FA]/95 backdrop-blur-sm border-b border-[#E4E4E7]">
+    <div className="min-h-screen bg-[#F6F7FA] text-[#0D1B2A] flex flex-col">
+      {/* 3-Zone Top Bar Contract + Russian Tricolor Architectural Rule */}
+      <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-sm border-b border-[#D6DCE5]">
+        <div className="grid grid-cols-3 h-1 w-full" aria-hidden="true">
+          <div className="bg-white border-b border-[#E2E8F0]" />
+          <div className="bg-[#0039A6]" />
+          <div className="bg-[#D52B1E]" />
+        </div>
         <div className="max-w-[1200px] mx-auto px-6 h-16 flex items-center justify-between gap-8">
           {/* Zone 1: Single text element wordmark */}
           <a
@@ -89,47 +96,47 @@ export default function App() {
               setViewMode('portfolio');
               window.scrollTo({ top: 0, behavior: 'smooth' });
             }}
-            className="font-display text-lg font-bold tracking-tight text-[#111827] whitespace-nowrap shrink-0"
+            className="font-display text-lg font-bold tracking-tight text-[#0D1B2A] whitespace-nowrap shrink-0"
           >
             {portfolio.profile.name}
           </a>
 
           {/* Zone 2: 5 concise single-line nav links */}
-          <nav className="hidden md:flex items-center gap-7 text-sm font-medium text-[#52525B]">
+          <nav className="hidden md:flex items-center gap-7 text-sm font-medium text-[#475569]">
             <button
               type="button"
               onClick={() => handleNavClick('projects')}
-              className="hover:text-[#111827] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              className="hover:text-[#0039A6] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
-              Projects
+              {ui.navProjects}
             </button>
             <button
               type="button"
               onClick={() => handleNavClick('experience')}
-              className="hover:text-[#111827] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              className="hover:text-[#0039A6] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
-              Experience
+              {ui.navExperience}
             </button>
             <button
               type="button"
               onClick={() => handleNavClick('skills')}
-              className="hover:text-[#111827] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              className="hover:text-[#0039A6] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
-              Skills
+              {ui.navSkills}
             </button>
             <button
               type="button"
               onClick={() => handleNavClick('education')}
-              className="hover:text-[#111827] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              className="hover:text-[#0039A6] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
-              Education
+              {ui.navEducation}
             </button>
             <button
               type="button"
               onClick={() => handleNavClick('activities')}
-              className="hover:text-[#111827] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              className="hover:text-[#0039A6] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
-              Activities
+              {ui.navActivities}
             </button>
           </nav>
 
@@ -141,9 +148,9 @@ export default function App() {
                 setViewMode((prev) => (prev === 'portfolio' ? 'game' : 'portfolio'));
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
-              className="px-4 py-2 rounded-lg bg-[#111827] text-white text-xs font-medium hover:bg-[#27272A] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              className="px-4 py-2 rounded-lg bg-[#D52B1E] text-white text-xs font-medium hover:bg-[#B82217] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
-              {viewMode === 'portfolio' ? 'Play Journey' : 'View Portfolio'}
+              {viewMode === 'portfolio' ? ui.ctaPlayJourney : ui.ctaViewPortfolio}
             </button>
           </div>
         </div>

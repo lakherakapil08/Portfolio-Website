@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Download, Lock, Plus, RotateCcw, Save, Trash2, Upload, X } from 'lucide-react';
-import type { PortfolioData } from '../data/defaultPortfolio';
+import type { PortfolioData, UiTextConfig } from '../data/defaultPortfolio';
 import { sanitizePortfolio } from '../data/defaultPortfolio';
 
 interface HiddenEditorModalProps {
@@ -12,12 +12,75 @@ interface HiddenEditorModalProps {
 
 type EditorTab =
   | 'profile'
+  | 'uiText'
   | 'experience'
   | 'projects'
   | 'skills'
   | 'activities'
   | 'journey'
   | 'json';
+
+const UI_TEXT_GROUPS: { title: string; fields: { key: keyof UiTextConfig; label: string; multiline?: boolean }[] }[] = [
+  {
+    title: 'Navigation & Hero Buttons',
+    fields: [
+      { key: 'navProjects', label: 'Nav Link 1 (Projects)' },
+      { key: 'navExperience', label: 'Nav Link 2 (Experience)' },
+      { key: 'navSkills', label: 'Nav Link 3 (Skills)' },
+      { key: 'navEducation', label: 'Nav Link 4 (Education)' },
+      { key: 'navActivities', label: 'Nav Link 5 (Activities)' },
+      { key: 'ctaPlayJourney', label: 'Top Bar Action (Play Mode)' },
+      { key: 'ctaViewPortfolio', label: 'Top Bar Action (Portfolio Mode)' },
+      { key: 'heroPrimaryCta', label: 'Hero Primary Button' },
+      { key: 'heroSecondaryCta', label: 'Hero Secondary Button' }
+    ]
+  },
+  {
+    title: 'Section Kickers & Headings',
+    fields: [
+      { key: 'projectsKicker', label: 'Projects Kicker' },
+      { key: 'projectsHeading', label: 'Projects Heading' },
+      { key: 'projectsAllLabel', label: 'Projects Filter "All" Label' },
+      { key: 'projectsDetailsLabel', label: 'Project Card Action Label' },
+      { key: 'projectsTechHeading', label: 'Project Modal Tech Heading' },
+      { key: 'experienceKicker', label: 'Experience Kicker' },
+      { key: 'experienceHeading', label: 'Experience Heading' },
+      { key: 'skillsKicker', label: 'Skills Kicker' },
+      { key: 'skillsHeading', label: 'Skills Heading' },
+      { key: 'educationKicker', label: 'Education Kicker' },
+      { key: 'educationHeading', label: 'Education Heading' }
+    ]
+  },
+  {
+    title: 'Activities, Contact & Footer',
+    fields: [
+      { key: 'activitiesKicker', label: 'Activities Kicker' },
+      { key: 'activitiesHeading', label: 'Activities Heading' },
+      { key: 'hackathonsSubheading', label: 'Hackathons Subheading' },
+      { key: 'eventsSubheading', label: 'Events Subheading' },
+      { key: 'extracurricularsSubheading', label: 'Extracurriculars Subheading' },
+      { key: 'languagesLabel', label: 'Languages Label' },
+      { key: 'hobbiesLabel', label: 'Hobbies Label' },
+      { key: 'contactHeading', label: 'Contact Section Heading' },
+      { key: 'contactDescription', label: 'Contact Section Description', multiline: true },
+      { key: 'footerPlayCta', label: 'Footer Journey Link Text' }
+    ]
+  },
+  {
+    title: 'Journey Game Copy',
+    fields: [
+      { key: 'gameTitle', label: 'Game Header Title' },
+      { key: 'gameMenuKicker', label: 'Game Title Menu Kicker' },
+      { key: 'gameMenuHeading', label: 'Game Title Menu Heading' },
+      { key: 'gameMenuIntro', label: 'Game Title Menu Intro', multiline: true },
+      { key: 'gameControlsHint', label: 'Game Controls Hint' },
+      { key: 'gameStartButton', label: 'Game Start Button' },
+      { key: 'gameVictoryTitle', label: 'Game Victory Heading' },
+      { key: 'gameVictoryButton', label: 'Game Victory Replay Button' },
+      { key: 'gameStageAchievementsLabel', label: 'Stage Achievements Header' }
+    ]
+  }
+];
 
 export function HiddenEditorModal({
   isOpen,
@@ -237,19 +300,19 @@ export function HiddenEditorModal({
       aria-modal="true"
       aria-label="Private Data Workbench"
     >
-      <div className="bg-white rounded-2xl border border-[#E4E4E7] shadow-2xl w-full max-w-4xl max-h-[90vh] flex flex-col overflow-hidden">
+      <div className="bg-white rounded-2xl border border-[#D6DCE5] shadow-2xl w-full max-w-4xl max-h-[90vh] flex flex-col overflow-hidden">
         {/* Modal Header */}
-        <div className="px-6 py-4 border-b border-[#E4E4E7] flex items-center justify-between gap-4 bg-[#F8F9FA]">
+        <div className="px-6 py-4 border-b border-[#D6DCE5] flex items-center justify-between gap-4 bg-[#F6F7FA]">
           <div className="flex items-center gap-2.5">
-            <Lock className="w-4 h-4 text-[#2563EB]" />
-            <h2 className="font-display text-base font-bold text-[#111827]">
+            <Lock className="w-4 h-4 text-[#0039A6]" />
+            <h2 className="font-display text-base font-bold text-[#0D1B2A]">
               {token ? 'Live Data Workbench' : 'Verification Required'}
             </h2>
           </div>
           <button
             type="button"
             onClick={lockAndClose}
-            className="p-1.5 rounded-lg text-[#52525B] hover:text-[#111827] hover:bg-[#E4E4E7]/50"
+            className="p-1.5 rounded-lg text-[#475569] hover:text-[#0D1B2A] hover:bg-[#E2E8F0]/60 cursor-pointer"
             aria-label="Close workbench"
           >
             <X className="w-5 h-5" />
@@ -260,19 +323,19 @@ export function HiddenEditorModal({
         {!token ? (
           <div className="p-6 sm:p-8 max-w-md mx-auto w-full">
             {authConfigured === null ? (
-              <p className="text-sm text-[#52525B]">Checking configuration...</p>
+              <p className="text-sm text-[#475569]">Checking configuration...</p>
             ) : !authConfigured ? (
               <form onSubmit={handleClaim} className="space-y-4">
                 <div>
-                  <h3 className="font-display text-lg font-bold text-[#111827] mb-1">
+                  <h3 className="font-display text-lg font-bold text-[#0D1B2A] mb-1">
                     Set Private Editing Passcode
                   </h3>
-                  <p className="text-sm text-[#52525B]">
+                  <p className="text-sm text-[#475569]">
                     Claim this one-time setup to secure live editing access. Once set, only your passcode unlocks this panel.
                   </p>
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-[#3F3F46] mb-1">
+                  <label className="block text-xs font-medium text-[#334155] mb-1">
                     Passcode (min 6 characters)
                   </label>
                   <input
@@ -280,27 +343,27 @@ export function HiddenEditorModal({
                     autoFocus
                     value={passcode}
                     onChange={(e) => setPasscode(e.target.value)}
-                    className="w-full px-3.5 py-2 rounded-lg border border-[#D4D4D8] text-sm focus:outline-none focus:border-[#2563EB]"
+                    className="w-full px-3.5 py-2 rounded-lg border border-[#CBD5E1] text-sm focus:outline-none focus:border-[#0039A6]"
                     placeholder="Enter new passcode"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-[#3F3F46] mb-1">
+                  <label className="block text-xs font-medium text-[#334155] mb-1">
                     Confirm Passcode
                   </label>
                   <input
                     type="password"
                     value={confirmPasscode}
                     onChange={(e) => setConfirmPasscode(e.target.value)}
-                    className="w-full px-3.5 py-2 rounded-lg border border-[#D4D4D8] text-sm focus:outline-none focus:border-[#2563EB]"
+                    className="w-full px-3.5 py-2 rounded-lg border border-[#CBD5E1] text-sm focus:outline-none focus:border-[#0039A6]"
                     placeholder="Re-enter passcode"
                   />
                 </div>
-                {authError && <p className="text-xs text-[#DC2626]">{authError}</p>}
+                {authError && <p className="text-xs text-[#D52B1E]">{authError}</p>}
                 <button
                   type="submit"
                   disabled={authBusy}
-                  className="w-full py-2.5 rounded-lg bg-[#2563EB] text-white text-sm font-medium hover:bg-[#1D4ED8] disabled:opacity-50"
+                  className="w-full py-2.5 rounded-lg bg-[#0039A6] text-white text-sm font-medium hover:bg-[#002D85] disabled:opacity-50"
                 >
                   {authBusy ? 'Securing...' : 'Save Passcode & Unlock'}
                 </button>
@@ -308,17 +371,17 @@ export function HiddenEditorModal({
             ) : (
               <form onSubmit={handleVerify} className="space-y-4">
                 <div>
-                  <h3 className="font-display text-lg font-bold text-[#111827] mb-1">
+                  <h3 className="font-display text-lg font-bold text-[#0D1B2A] mb-1">
                     Enter Editing Passcode
                   </h3>
-                  <p className="text-sm text-[#52525B]">
+                  <p className="text-sm text-[#475569]">
                     {usingEnvPasscode
                       ? 'Verified against server secret.'
                       : 'Enter your private passcode to edit live portfolio records.'}
                   </p>
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-[#3F3F46] mb-1">
+                  <label className="block text-xs font-medium text-[#334155] mb-1">
                     Passcode
                   </label>
                   <input
@@ -326,15 +389,15 @@ export function HiddenEditorModal({
                     autoFocus
                     value={passcode}
                     onChange={(e) => setPasscode(e.target.value)}
-                    className="w-full px-3.5 py-2 rounded-lg border border-[#D4D4D8] text-sm focus:outline-none focus:border-[#2563EB]"
+                    className="w-full px-3.5 py-2 rounded-lg border border-[#CBD5E1] text-sm focus:outline-none focus:border-[#0039A6]"
                     placeholder="Enter passcode"
                   />
                 </div>
-                {authError && <p className="text-xs text-[#DC2626]">{authError}</p>}
+                {authError && <p className="text-xs text-[#D52B1E]">{authError}</p>}
                 <button
                   type="submit"
                   disabled={authBusy}
-                  className="w-full py-2.5 rounded-lg bg-[#2563EB] text-white text-sm font-medium hover:bg-[#1D4ED8] disabled:opacity-50"
+                  className="w-full py-2.5 rounded-lg bg-[#0039A6] text-white text-sm font-medium hover:bg-[#002D85] disabled:opacity-50"
                 >
                   {authBusy ? 'Verifying...' : 'Unlock Editor'}
                 </button>
@@ -344,10 +407,11 @@ export function HiddenEditorModal({
         ) : (
           <>
             {/* Authenticated Tab Bar */}
-            <div className="px-6 py-2.5 border-b border-[#E4E4E7] flex flex-wrap items-center gap-1 bg-white">
+            <div className="px-6 py-2.5 border-b border-[#D6DCE5] flex flex-wrap items-center gap-1 bg-white">
               {(
                 [
                   ['profile', 'Profile & Metrics'],
+                  ['uiText', 'Site Copy & Labels'],
                   ['experience', 'Experience'],
                   ['projects', 'Projects'],
                   ['skills', 'Skills & Edu'],
@@ -371,10 +435,10 @@ export function HiddenEditorModal({
                     }
                     setActiveTab(key);
                   }}
-                  className={`px-3 py-1.5 rounded-md text-xs font-medium whitespace-nowrap ${
+                  className={`px-3 py-1.5 rounded-md text-xs font-medium whitespace-nowrap cursor-pointer ${
                     activeTab === key
-                      ? 'bg-[#2563EB] text-white'
-                      : 'text-[#52525B] hover:bg-[#F4F4F5] hover:text-[#111827]'
+                      ? 'bg-[#0039A6] text-white'
+                      : 'text-[#475569] hover:bg-[#F1F5F9] hover:text-[#0D1B2A]'
                   }`}
                 >
                   {label}
@@ -434,9 +498,9 @@ export function HiddenEditorModal({
                     onChange={(v) => setDraft({ ...draft, profile: { ...draft.profile, summary: v } })}
                   />
 
-                  <div className="pt-4 border-t border-[#E4E4E7] space-y-3">
+                  <div className="pt-4 border-t border-[#E2E8F0] space-y-3">
                     <div className="flex items-center justify-between">
-                      <h3 className="text-sm font-bold text-[#111827]">Hero Impact Metrics</h3>
+                      <h3 className="text-sm font-bold text-[#0D1B2A]">Hero Impact Metrics</h3>
                       <button
                         type="button"
                         onClick={() =>
@@ -448,16 +512,16 @@ export function HiddenEditorModal({
                             ]
                           })
                         }
-                        className="inline-flex items-center gap-1 text-xs font-medium text-[#2563EB]"
+                        className="inline-flex items-center gap-1 text-xs font-medium text-[#0039A6]"
                       >
                         <Plus className="w-3.5 h-3.5" /> Add Metric
                       </button>
                     </div>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       {draft.metrics.map((m, idx) => (
-                        <div key={m.id} className="p-3.5 rounded-xl border border-[#E4E4E7] space-y-2">
+                        <div key={m.id} className="p-3.5 rounded-xl border border-[#D6DCE5] space-y-2">
                           <div className="flex items-center justify-between gap-2">
-                            <span className="text-xs font-mono text-[#71717A]">Metric #{idx + 1}</span>
+                            <span className="text-xs font-mono text-[#64748B]">Metric #{idx + 1}</span>
                             <button
                               type="button"
                               onClick={() =>
@@ -466,7 +530,7 @@ export function HiddenEditorModal({
                                   metrics: draft.metrics.filter((_, i) => i !== idx)
                                 })
                               }
-                              className="text-xs text-[#DC2626]"
+                              className="text-xs text-[#D52B1E]"
                             >
                               Remove
                             </button>
@@ -505,6 +569,49 @@ export function HiddenEditorModal({
                 </div>
               )}
 
+              {activeTab === 'uiText' && (
+                <div className="space-y-6">
+                  <p className="text-xs text-[#475569]">
+                    Customize every navigation link, section kicker, heading, button label, contact line, and game prompt across the entire site.
+                  </p>
+                  {UI_TEXT_GROUPS.map((group) => (
+                    <div key={group.title} className="p-4 rounded-xl border border-[#D6DCE5] space-y-3">
+                      <h3 className="text-sm font-bold text-[#0D1B2A]">{group.title}</h3>
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        {group.fields.map((f) =>
+                          f.multiline ? (
+                            <div key={f.key} className="sm:col-span-2">
+                              <TextAreaField
+                                label={f.label}
+                                value={draft.uiText[f.key]}
+                                onChange={(v) =>
+                                  setDraft({
+                                    ...draft,
+                                    uiText: { ...draft.uiText, [f.key]: v }
+                                  })
+                                }
+                              />
+                            </div>
+                          ) : (
+                            <Field
+                              key={f.key}
+                              label={f.label}
+                              value={draft.uiText[f.key]}
+                              onChange={(v) =>
+                                setDraft({
+                                  ...draft,
+                                  uiText: { ...draft.uiText, [f.key]: v }
+                                })
+                              }
+                            />
+                          )
+                        )}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
+
               {activeTab === 'experience' && (
                 <div className="space-y-4">
                   <div className="flex justify-end">
@@ -526,15 +633,15 @@ export function HiddenEditorModal({
                           ]
                         })
                       }
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#2563EB] text-white text-xs font-medium"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#0039A6] text-white text-xs font-medium"
                     >
                       <Plus className="w-3.5 h-3.5" /> Add Experience
                     </button>
                   </div>
                   {draft.experience.map((exp, idx) => (
-                    <div key={exp.id} className="p-4 rounded-xl border border-[#E4E4E7] space-y-3">
+                    <div key={exp.id} className="p-4 rounded-xl border border-[#D6DCE5] space-y-3">
                       <div className="flex items-center justify-between">
-                        <span className="text-xs font-mono text-[#71717A]">Role #{idx + 1}</span>
+                        <span className="text-xs font-mono text-[#64748B]">Role #{idx + 1}</span>
                         <button
                           type="button"
                           onClick={() =>
@@ -543,7 +650,7 @@ export function HiddenEditorModal({
                               experience: draft.experience.filter((_, i) => i !== idx)
                             })
                           }
-                          className="inline-flex items-center gap-1 text-xs text-[#DC2626]"
+                          className="inline-flex items-center gap-1 text-xs text-[#D52B1E]"
                         >
                           <Trash2 className="w-3.5 h-3.5" /> Delete
                         </button>
@@ -627,15 +734,15 @@ export function HiddenEditorModal({
                           ]
                         })
                       }
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#2563EB] text-white text-xs font-medium"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#0039A6] text-white text-xs font-medium"
                     >
                       <Plus className="w-3.5 h-3.5" /> Add Project
                     </button>
                   </div>
                   {draft.projects.map((proj, idx) => (
-                    <div key={proj.id} className="p-4 rounded-xl border border-[#E4E4E7] space-y-3">
+                    <div key={proj.id} className="p-4 rounded-xl border border-[#D6DCE5] space-y-3">
                       <div className="flex items-center justify-between">
-                        <span className="text-xs font-mono text-[#71717A]">Project #{idx + 1}</span>
+                        <span className="text-xs font-mono text-[#64748B]">Project #{idx + 1}</span>
                         <button
                           type="button"
                           onClick={() =>
@@ -644,7 +751,7 @@ export function HiddenEditorModal({
                               projects: draft.projects.filter((_, i) => i !== idx)
                             })
                           }
-                          className="inline-flex items-center gap-1 text-xs text-[#DC2626]"
+                          className="inline-flex items-center gap-1 text-xs text-[#D52B1E]"
                         >
                           <Trash2 className="w-3.5 h-3.5" /> Delete
                         </button>
@@ -669,7 +776,7 @@ export function HiddenEditorModal({
                           }}
                         />
                         <div>
-                          <label className="block text-xs font-medium text-[#3F3F46] mb-1">
+                          <label className="block text-xs font-medium text-[#334155] mb-1">
                             Category
                           </label>
                           <select
@@ -682,7 +789,7 @@ export function HiddenEditorModal({
                               };
                               setDraft({ ...draft, projects: next });
                             }}
-                            className="w-full px-3 py-2 rounded-lg border border-[#D4D4D8] text-sm bg-white"
+                            className="w-full px-3 py-2 rounded-lg border border-[#CBD5E1] text-sm bg-white"
                           >
                             <option value="Embedded & IoT">Embedded & IoT</option>
                             <option value="Full-Stack">Full-Stack</option>
@@ -738,7 +845,7 @@ export function HiddenEditorModal({
                 <div className="space-y-6">
                   <div className="space-y-3">
                     <div className="flex items-center justify-between">
-                      <h3 className="text-sm font-bold text-[#111827]">Skill Categories</h3>
+                      <h3 className="text-sm font-bold text-[#0D1B2A]">Skill Categories</h3>
                       <button
                         type="button"
                         onClick={() =>
@@ -750,16 +857,16 @@ export function HiddenEditorModal({
                             ]
                           })
                         }
-                        className="inline-flex items-center gap-1 text-xs font-medium text-[#2563EB]"
+                        className="inline-flex items-center gap-1 text-xs font-medium text-[#0039A6]"
                       >
                         <Plus className="w-3.5 h-3.5" /> Add Category
                       </button>
                     </div>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       {draft.skills.map((sk, idx) => (
-                        <div key={sk.id} className="p-3.5 rounded-xl border border-[#E4E4E7] space-y-2">
+                        <div key={sk.id} className="p-3.5 rounded-xl border border-[#D6DCE5] space-y-2">
                           <div className="flex justify-between items-center">
-                            <span className="text-xs font-mono text-[#71717A]">Group #{idx + 1}</span>
+                            <span className="text-xs font-mono text-[#64748B]">Group #{idx + 1}</span>
                             <button
                               type="button"
                               onClick={() =>
@@ -768,7 +875,7 @@ export function HiddenEditorModal({
                                   skills: draft.skills.filter((_, i) => i !== idx)
                                 })
                               }
-                              className="text-xs text-[#DC2626]"
+                              className="text-xs text-[#D52B1E]"
                             >
                               Remove
                             </button>
@@ -799,9 +906,9 @@ export function HiddenEditorModal({
                     </div>
                   </div>
 
-                  <div className="pt-4 border-t border-[#E4E4E7] space-y-3">
+                  <div className="pt-4 border-t border-[#E2E8F0] space-y-3">
                     <div className="flex items-center justify-between">
-                      <h3 className="text-sm font-bold text-[#111827]">Education</h3>
+                      <h3 className="text-sm font-bold text-[#0D1B2A]">Education</h3>
                       <button
                         type="button"
                         onClick={() =>
@@ -820,15 +927,15 @@ export function HiddenEditorModal({
                             ]
                           })
                         }
-                        className="inline-flex items-center gap-1 text-xs font-medium text-[#2563EB]"
+                        className="inline-flex items-center gap-1 text-xs font-medium text-[#0039A6]"
                       >
                         <Plus className="w-3.5 h-3.5" /> Add Education
                       </button>
                     </div>
                     {draft.education.map((edu, idx) => (
-                      <div key={edu.id} className="p-3.5 rounded-xl border border-[#E4E4E7] space-y-2">
+                      <div key={edu.id} className="p-3.5 rounded-xl border border-[#D6DCE5] space-y-2">
                         <div className="flex justify-between items-center">
-                          <span className="text-xs font-mono text-[#71717A]">Education #{idx + 1}</span>
+                          <span className="text-xs font-mono text-[#64748B]">Education #{idx + 1}</span>
                           <button
                             type="button"
                             onClick={() =>
@@ -837,7 +944,7 @@ export function HiddenEditorModal({
                                 education: draft.education.filter((_, i) => i !== idx)
                               })
                             }
-                            className="text-xs text-[#DC2626]"
+                            className="text-xs text-[#D52B1E]"
                           >
                             Remove
                           </button>
@@ -890,7 +997,7 @@ export function HiddenEditorModal({
                 <div className="space-y-6">
                   <div className="space-y-3">
                     <div className="flex justify-between items-center">
-                      <h3 className="text-sm font-bold text-[#111827]">Hackathons</h3>
+                      <h3 className="text-sm font-bold text-[#0D1B2A]">Hackathons</h3>
                       <button
                         type="button"
                         onClick={() =>
@@ -902,15 +1009,15 @@ export function HiddenEditorModal({
                             ]
                           })
                         }
-                        className="inline-flex items-center gap-1 text-xs font-medium text-[#2563EB]"
+                        className="inline-flex items-center gap-1 text-xs font-medium text-[#0039A6]"
                       >
                         <Plus className="w-3.5 h-3.5" /> Add Hackathon
                       </button>
                     </div>
                     {draft.hackathons.map((h, idx) => (
-                      <div key={h.id} className="p-3.5 rounded-xl border border-[#E4E4E7] space-y-2">
+                      <div key={h.id} className="p-3.5 rounded-xl border border-[#D6DCE5] space-y-2">
                         <div className="flex justify-between">
-                          <span className="text-xs font-mono text-[#71717A]">Hackathon #{idx + 1}</span>
+                          <span className="text-xs font-mono text-[#64748B]">Hackathon #{idx + 1}</span>
                           <button
                             type="button"
                             onClick={() =>
@@ -919,7 +1026,7 @@ export function HiddenEditorModal({
                                 hackathons: draft.hackathons.filter((_, i) => i !== idx)
                               })
                             }
-                            className="text-xs text-[#DC2626]"
+                            className="text-xs text-[#D52B1E]"
                           >
                             Remove
                           </button>
@@ -957,9 +1064,9 @@ export function HiddenEditorModal({
                     ))}
                   </div>
 
-                  <div className="pt-4 border-t border-[#E4E4E7] space-y-3">
+                  <div className="pt-4 border-t border-[#E2E8F0] space-y-3">
                     <div className="flex justify-between items-center">
-                      <h3 className="text-sm font-bold text-[#111827]">Events & Workshops</h3>
+                      <h3 className="text-sm font-bold text-[#0D1B2A]">Events & Workshops</h3>
                       <button
                         type="button"
                         onClick={() =>
@@ -971,15 +1078,15 @@ export function HiddenEditorModal({
                             ]
                           })
                         }
-                        className="inline-flex items-center gap-1 text-xs font-medium text-[#2563EB]"
+                        className="inline-flex items-center gap-1 text-xs font-medium text-[#0039A6]"
                       >
                         <Plus className="w-3.5 h-3.5" /> Add Event
                       </button>
                     </div>
                     {draft.events.map((ev, idx) => (
-                      <div key={ev.id} className="p-3.5 rounded-xl border border-[#E4E4E7] space-y-2">
+                      <div key={ev.id} className="p-3.5 rounded-xl border border-[#D6DCE5] space-y-2">
                         <div className="flex justify-between">
-                          <span className="text-xs font-mono text-[#71717A]">Event #{idx + 1}</span>
+                          <span className="text-xs font-mono text-[#64748B]">Event #{idx + 1}</span>
                           <button
                             type="button"
                             onClick={() =>
@@ -988,7 +1095,7 @@ export function HiddenEditorModal({
                                 events: draft.events.filter((_, i) => i !== idx)
                               })
                             }
-                            className="text-xs text-[#DC2626]"
+                            className="text-xs text-[#D52B1E]"
                           >
                             Remove
                           </button>
@@ -1026,7 +1133,7 @@ export function HiddenEditorModal({
                     ))}
                   </div>
 
-                  <div className="pt-4 border-t border-[#E4E4E7] space-y-3">
+                  <div className="pt-4 border-t border-[#E2E8F0] space-y-3">
                     <TextAreaField
                       label="Extracurriculars (one per line)"
                       value={draft.extracurriculars.join('\n')}
@@ -1089,15 +1196,15 @@ export function HiddenEditorModal({
                           ]
                         })
                       }
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#2563EB] text-white text-xs font-medium"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#0039A6] text-white text-xs font-medium"
                     >
                       <Plus className="w-3.5 h-3.5" /> Add Milestone Stage
                     </button>
                   </div>
                   {draft.journeyMilestones.map((ms, idx) => (
-                    <div key={ms.id} className="p-4 rounded-xl border border-[#E4E4E7] space-y-3">
+                    <div key={ms.id} className="p-4 rounded-xl border border-[#D6DCE5] space-y-3">
                       <div className="flex justify-between items-center">
-                        <span className="text-xs font-mono text-[#71717A]">Stage #{ms.stageNumber}</span>
+                        <span className="text-xs font-mono text-[#64748B]">Stage #{ms.stageNumber}</span>
                         <button
                           type="button"
                           onClick={() =>
@@ -1108,7 +1215,7 @@ export function HiddenEditorModal({
                                 .map((item, i) => ({ ...item, stageNumber: i + 1 }))
                             })
                           }
-                          className="text-xs text-[#DC2626]"
+                          className="text-xs text-[#D52B1E]"
                         >
                           Remove
                         </button>
@@ -1202,18 +1309,18 @@ export function HiddenEditorModal({
                     <button
                       type="button"
                       onClick={handleExport}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#D4D4D8] text-xs font-medium text-[#111827] hover:bg-[#F4F4F5]"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#CBD5E1] text-xs font-medium text-[#0D1B2A] hover:bg-[#F1F5F9]"
                     >
                       <Download className="w-3.5 h-3.5" /> Export JSON
                     </button>
-                    <label className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#D4D4D8] text-xs font-medium text-[#111827] hover:bg-[#F4F4F5] cursor-pointer">
+                    <label className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#CBD5E1] text-xs font-medium text-[#0D1B2A] hover:bg-[#F1F5F9] cursor-pointer">
                       <Upload className="w-3.5 h-3.5" /> Import JSON
                       <input type="file" accept="application/json" onChange={handleImportFile} className="hidden" />
                     </label>
                     <button
                       type="button"
                       onClick={handleReset}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#FCA5A5] text-xs font-medium text-[#DC2626] hover:bg-[#FEF2F2]"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#FCA5A5] text-xs font-medium text-[#D52B1E] hover:bg-[#FEF2F2]"
                     >
                       <RotateCcw className="w-3.5 h-3.5" /> Reset Defaults
                     </button>
@@ -1222,20 +1329,20 @@ export function HiddenEditorModal({
                     value={rawJson}
                     onChange={(e) => setRawJson(e.target.value)}
                     rows={16}
-                    className="w-full font-mono text-xs p-3.5 rounded-xl border border-[#D4D4D8] bg-[#F8F9FA] focus:outline-none focus:border-[#2563EB]"
+                    className="w-full font-mono text-xs p-3.5 rounded-xl border border-[#CBD5E1] bg-[#F6F7FA] focus:outline-none focus:border-[#0039A6]"
                   />
                 </div>
               )}
             </div>
 
             {/* Footer Action Bar */}
-            <div className="px-6 py-3.5 border-t border-[#E4E4E7] bg-[#F8F9FA] flex flex-wrap items-center justify-between gap-4">
-              <div className="text-xs font-medium text-[#2563EB]">{statusMessage}</div>
+            <div className="px-6 py-3.5 border-t border-[#D6DCE5] bg-[#F6F7FA] flex flex-wrap items-center justify-between gap-4">
+              <div className="text-xs font-medium text-[#0039A6]">{statusMessage}</div>
               <div className="flex items-center gap-2.5">
                 <button
                   type="button"
                   onClick={lockAndClose}
-                  className="px-4 py-2 rounded-lg border border-[#D4D4D8] bg-white text-xs font-medium text-[#111827] hover:bg-[#F4F4F5]"
+                  className="px-4 py-2 rounded-lg border border-[#CBD5E1] bg-white text-xs font-medium text-[#0D1B2A] hover:bg-[#F1F5F9] cursor-pointer"
                 >
                   Lock & Close
                 </button>
@@ -1243,7 +1350,7 @@ export function HiddenEditorModal({
                   type="button"
                   disabled={saveBusy}
                   onClick={handleSave}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#2563EB] text-white text-xs font-medium hover:bg-[#1D4ED8] disabled:opacity-50"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#0039A6] text-white text-xs font-medium hover:bg-[#002D85] disabled:opacity-50 cursor-pointer"
                 >
                   <Save className="w-3.5 h-3.5" />
                   <span>{saveBusy ? 'Saving...' : 'Save Changes'}</span>
@@ -1268,12 +1375,12 @@ function Field({
 }) {
   return (
     <div>
-      <label className="block text-xs font-medium text-[#3F3F46] mb-1">{label}</label>
+      <label className="block text-xs font-medium text-[#334155] mb-1">{label}</label>
       <input
         type="text"
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className="w-full px-3 py-1.5 rounded-lg border border-[#D4D4D8] text-sm text-[#111827] bg-white focus:outline-none focus:border-[#2563EB]"
+        className="w-full px-3 py-1.5 rounded-lg border border-[#CBD5E1] text-sm text-[#0D1B2A] bg-white focus:outline-none focus:border-[#0039A6]"
       />
     </div>
   );
@@ -1290,12 +1397,12 @@ function TextAreaField({
 }) {
   return (
     <div>
-      <label className="block text-xs font-medium text-[#3F3F46] mb-1">{label}</label>
+      <label className="block text-xs font-medium text-[#334155] mb-1">{label}</label>
       <textarea
         rows={3}
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className="w-full px-3 py-1.5 rounded-lg border border-[#D4D4D8] text-sm text-[#111827] bg-white focus:outline-none focus:border-[#2563EB]"
+        className="w-full px-3 py-1.5 rounded-lg border border-[#CBD5E1] text-sm text-[#0D1B2A] bg-white focus:outline-none focus:border-[#0039A6]"
       />
     </div>
   );

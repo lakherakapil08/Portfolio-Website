@@ -68,6 +68,7 @@ function playTone(
 }
 
 export function JourneyGame({ data, onExitToPortfolio }: JourneyGameProps) {
+  const ui = data.uiText;
   const milestones = useMemo(
     () => [...data.journeyMilestones].sort((a, b) => a.stageNumber - b.stageNumber),
     [data.journeyMilestones]
@@ -297,7 +298,6 @@ export function JourneyGame({ data, onExitToPortfolio }: JourneyGameProps) {
           sim.scanAngle = Math.sin(now / 420) * 0.45;
         }
 
-        // Collect orbs
         for (const orb of sim.orbs) {
           if (orb.collected) continue;
           const dx = Math.abs(sim.roverX - orb.x);
@@ -310,7 +310,6 @@ export function JourneyGame({ data, onExitToPortfolio }: JourneyGameProps) {
           }
         }
 
-        // Check milestone beacons
         milestones.forEach((ms, idx) => {
           const beaconX = START_PADDING + idx * STAGE_SPACING;
           if (Math.abs(sim.roverX - beaconX) < 38) {
@@ -339,18 +338,25 @@ export function JourneyGame({ data, onExitToPortfolio }: JourneyGameProps) {
         });
       }
 
-      // Camera centering
       const cameraX = Math.max(0, Math.min(worldLength - cssWidth, sim.roverX - cssWidth * 0.36));
       const groundY = cssHeight * GROUND_RATIO;
 
-      // Background PCB dark blueprint canvas
-      ctx.fillStyle = '#0F172A';
+      // Deep cosmodrome sky canvas
+      ctx.fillStyle = '#091322';
       ctx.fillRect(0, 0, cssWidth, cssHeight);
 
-      // Subtle oscilloscope grid
-      ctx.strokeStyle = 'rgba(148, 163, 184, 0.09)';
+      // Subtle starfield
+      for (let i = 0; i < 42; i++) {
+        const starX = ((i * 197 - cameraX * 0.12) % cssWidth + cssWidth) % cssWidth;
+        const starY = ((i * 89) % (groundY - 40)) + 16;
+        ctx.fillStyle = i % 5 === 0 ? 'rgba(255, 255, 255, 0.7)' : 'rgba(148, 163, 184, 0.38)';
+        ctx.fillRect(starX, starY, i % 4 === 0 ? 2 : 1.5, i % 4 === 0 ? 2 : 1.5);
+      }
+
+      // Orbital gridlines
+      ctx.strokeStyle = 'rgba(148, 163, 184, 0.08)';
       ctx.lineWidth = 1;
-      const gridSize = 40;
+      const gridSize = 44;
       const offsetX = -(cameraX % gridSize);
       for (let gx = offsetX; gx < cssWidth; gx += gridSize) {
         ctx.beginPath();
@@ -365,40 +371,36 @@ export function JourneyGame({ data, onExitToPortfolio }: JourneyGameProps) {
         ctx.stroke();
       }
 
-      // Parallax trace silhouettes
-      ctx.strokeStyle = 'rgba(37, 99, 235, 0.22)';
+      // Orbital trajectory arc
+      ctx.strokeStyle = 'rgba(0, 57, 166, 0.35)';
       ctx.lineWidth = 1.5;
       ctx.beginPath();
-      for (let px = 0; px <= cssWidth + 80; px += 80) {
-        const wx = px - ((cameraX * 0.35) % 80);
-        const h = 48 + Math.sin((px + cameraX * 0.35) * 0.02) * 18;
-        ctx.lineTo(wx, groundY - h);
-        ctx.lineTo(wx + 32, groundY - h);
-      }
+      ctx.arc(cssWidth * 0.5, groundY + 180, 320, Math.PI * 1.1, Math.PI * 1.9);
       ctx.stroke();
 
-      // Main PCB ground bus
-      ctx.fillStyle = '#1E293B';
+      // Lunar terrain surface & Russian Tricolor horizon bus
+      ctx.fillStyle = '#132338';
       ctx.fillRect(0, groundY, cssWidth, cssHeight - groundY);
-      ctx.strokeStyle = '#3B82F6';
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.moveTo(0, groundY);
-      ctx.lineTo(cssWidth, groundY);
-      ctx.stroke();
 
-      // Copper trace ticks along the ground
-      ctx.fillStyle = 'rgba(59, 130, 246, 0.35)';
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillRect(0, groundY, cssWidth, 2);
+      ctx.fillStyle = '#0039A6';
+      ctx.fillRect(0, groundY + 2, cssWidth, 2);
+      ctx.fillStyle = '#D52B1E';
+      ctx.fillRect(0, groundY + 4, cssWidth, 2);
+
+      // Surface calibration ticks
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.22)';
       const tickOffset = -(cameraX % 48);
       for (let tx = tickOffset; tx < cssWidth; tx += 48) {
-        ctx.fillRect(tx, groundY + 12, 18, 3);
+        ctx.fillRect(tx, groundY + 16, 16, 2);
       }
 
-      // Draw hurdles (electronic components to hop over)
+      // Hurdles (electronic components)
       for (const hurdle of sim.hurdles) {
         const sx = hurdle.x - cameraX;
         if (sx < -60 || sx > cssWidth + 60) continue;
-        ctx.fillStyle = '#334155';
+        ctx.fillStyle = '#1E293B';
         ctx.strokeStyle = '#64748B';
         ctx.lineWidth = 1.5;
         ctx.beginPath();
@@ -406,13 +408,13 @@ export function JourneyGame({ data, onExitToPortfolio }: JourneyGameProps) {
         ctx.fill();
         ctx.stroke();
 
-        ctx.fillStyle = '#CBD5E1';
+        ctx.fillStyle = '#E2E8F0';
         ctx.font = '500 9px "JetBrains Mono", monospace';
         ctx.textAlign = 'center';
         ctx.fillText(hurdle.label, sx + hurdle.width / 2, groundY - hurdle.height - 6);
       }
 
-      // Draw XP Signal Orbs
+      // Sputnik Signal Orbs
       for (const orb of sim.orbs) {
         if (orb.collected) continue;
         const sx = orb.x - cameraX;
@@ -420,18 +422,31 @@ export function JourneyGame({ data, onExitToPortfolio }: JourneyGameProps) {
         const bob = prefersReduced ? 0 : Math.sin(now / 280 + orb.id) * 4;
         const sy = groundY - orb.y + bob;
 
-        ctx.fillStyle = 'rgba(245, 158, 11, 0.22)';
+        // Antennas
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.55)';
+        ctx.lineWidth = 1;
         ctx.beginPath();
-        ctx.arc(sx, sy, 13, 0, Math.PI * 2);
+        ctx.moveTo(sx, sy);
+        ctx.lineTo(sx - 10, sy - 8);
+        ctx.moveTo(sx, sy);
+        ctx.lineTo(sx - 10, sy + 8);
+        ctx.stroke();
+
+        ctx.fillStyle = 'rgba(213, 43, 30, 0.28)';
+        ctx.beginPath();
+        ctx.arc(sx, sy, 12, 0, Math.PI * 2);
         ctx.fill();
 
-        ctx.fillStyle = '#F59E0B';
+        ctx.fillStyle = '#FFFFFF';
         ctx.beginPath();
-        ctx.arc(sx, sy, 6.5, 0, Math.PI * 2);
+        ctx.arc(sx, sy, 6, 0, Math.PI * 2);
         ctx.fill();
+        ctx.strokeStyle = '#D52B1E';
+        ctx.lineWidth = 2;
+        ctx.stroke();
       }
 
-      // Draw Milestone Beacons
+      // Milestone Beacons
       milestones.forEach((ms, idx) => {
         const bx = START_PADDING + idx * STAGE_SPACING - cameraX;
         if (bx < -120 || bx > cssWidth + 120) return;
@@ -439,32 +454,28 @@ export function JourneyGame({ data, onExitToPortfolio }: JourneyGameProps) {
         const unlocked = sim.unlockedSet.has(ms.id);
         const isCurrent = idx === sim.lastStageIdx;
 
-        // Beacon pole
-        ctx.strokeStyle = unlocked ? '#10B981' : '#475569';
+        ctx.strokeStyle = unlocked ? '#0039A6' : '#475569';
         ctx.lineWidth = 3;
         ctx.beginPath();
         ctx.moveTo(bx, groundY);
         ctx.lineTo(bx, groundY - 125);
         ctx.stroke();
 
-        // Beacon node head
-        ctx.fillStyle = unlocked ? '#10B981' : '#334155';
+        ctx.fillStyle = unlocked ? '#D52B1E' : '#1E293B';
         ctx.beginPath();
         ctx.arc(bx, groundY - 128, isCurrent ? 11 : 9, 0, Math.PI * 2);
         ctx.fill();
-        ctx.strokeStyle = '#F8FAFC';
+        ctx.strokeStyle = '#FFFFFF';
         ctx.lineWidth = 2;
         ctx.stroke();
 
-        // Stage number inside beacon
         ctx.fillStyle = '#FFFFFF';
         ctx.font = '700 10px "JetBrains Mono", monospace';
         ctx.textAlign = 'center';
         ctx.fillText(String(ms.stageNumber), bx, groundY - 124.5);
 
-        // Era & Title plaque
-        ctx.fillStyle = unlocked ? '#E2E8F0' : '#94A3B8';
-        ctx.font = '600 11px "Plus Jakarta Sans", sans-serif';
+        ctx.fillStyle = unlocked ? '#93C5FD' : '#94A3B8';
+        ctx.font = '600 11px "JetBrains Mono", monospace';
         ctx.fillText(ms.era, bx, groundY - 150);
 
         ctx.fillStyle = isCurrent ? '#FFFFFF' : '#CBD5E1';
@@ -472,7 +483,7 @@ export function JourneyGame({ data, onExitToPortfolio }: JourneyGameProps) {
         ctx.fillText(ms.title, bx, groundY - 166);
       });
 
-      // Draw ESP32 Cartographer Rover
+      // Lunokhod-inspired ESP32 Rover
       const rx = sim.roverX - cameraX;
       const ry = groundY - sim.roverY;
 
@@ -480,52 +491,54 @@ export function JourneyGame({ data, onExitToPortfolio }: JourneyGameProps) {
       ctx.translate(rx, ry);
 
       // LiDAR scan cone
-      ctx.fillStyle = 'rgba(37, 99, 235, 0.16)';
+      ctx.fillStyle = 'rgba(0, 57, 166, 0.25)';
       ctx.beginPath();
       ctx.moveTo(0, -36);
       const dir = sim.facing;
       const coneBase = dir > 0 ? 0 : Math.PI;
-      ctx.arc(0, -36, 78, coneBase + sim.scanAngle - 0.22, coneBase + sim.scanAngle + 0.22);
+      ctx.arc(0, -36, 82, coneBase + sim.scanAngle - 0.22, coneBase + sim.scanAngle + 0.22);
       ctx.closePath();
       ctx.fill();
 
-      // Rover chassis
-      ctx.fillStyle = '#E2E8F0';
-      ctx.strokeStyle = '#0F172A';
+      // Pressurized Lunokhod body (white upper hull)
+      ctx.fillStyle = '#F8FAFC';
+      ctx.strokeStyle = '#0D1B2A';
       ctx.lineWidth = 2;
       ctx.beginPath();
-      ctx.roundRect(-24, -26, 48, 16, 4);
+      ctx.roundRect(-25, -28, 50, 18, 6);
       ctx.fill();
       ctx.stroke();
 
-      // ESP32 PCB accent on top
-      ctx.fillStyle = '#2563EB';
-      ctx.fillRect(-14, -32, 24, 6);
+      // Tricolor livery stripe on rover hull
+      ctx.fillStyle = '#0039A6';
+      ctx.fillRect(-20, -21, 40, 3);
+      ctx.fillStyle = '#D52B1E';
+      ctx.fillRect(-20, -18, 40, 3);
 
-      // Servo ToF LiDAR turret
-      ctx.fillStyle = '#0F172A';
+      // Telemetry dome + ToF LiDAR dish
+      ctx.fillStyle = '#0039A6';
       ctx.beginPath();
-      ctx.roundRect(-7, -42, 14, 10, 3);
+      ctx.roundRect(-9, -41, 18, 13, 4);
       ctx.fill();
-      ctx.fillStyle = '#10B981';
+      ctx.fillStyle = '#D52B1E';
       ctx.beginPath();
-      ctx.arc(dir * 4, -37, 2.5, 0, Math.PI * 2);
+      ctx.arc(dir * 5, -35, 3, 0, Math.PI * 2);
       ctx.fill();
 
-      // Wheels
-      [-15, 15].forEach((wx) => {
+      // 3-wheel Lunokhod suspension side view
+      [-16, 0, 16].forEach((wx) => {
         ctx.save();
         ctx.translate(wx, -7);
         ctx.rotate(sim.wheelAngle);
         ctx.fillStyle = '#334155';
         ctx.beginPath();
-        ctx.arc(0, 0, 7, 0, Math.PI * 2);
+        ctx.arc(0, 0, 6.5, 0, Math.PI * 2);
         ctx.fill();
-        ctx.strokeStyle = '#94A3B8';
+        ctx.strokeStyle = '#CBD5E1';
         ctx.lineWidth = 1.5;
         ctx.beginPath();
-        ctx.moveTo(-5, 0);
-        ctx.lineTo(5, 0);
+        ctx.moveTo(-4.5, 0);
+        ctx.lineTo(4.5, 0);
         ctx.stroke();
         ctx.restore();
       });
@@ -544,12 +557,12 @@ export function JourneyGame({ data, onExitToPortfolio }: JourneyGameProps) {
   return (
     <section className="max-w-[1200px] mx-auto px-6 py-8 lg:py-12">
       {/* Compact Game HUD Header */}
-      <div className="rounded-t-2xl bg-[#0F172A] border border-b-0 border-[#1E293B] px-5 py-3.5 flex flex-wrap items-center justify-between gap-4 text-white">
+      <div className="rounded-t-2xl bg-[#0D1B2A] border border-b-0 border-[#1E293B] px-5 py-3.5 flex flex-wrap items-center justify-between gap-4 text-white">
         <div className="flex items-center gap-4">
           <h1 className="font-display text-base sm:text-lg font-bold tracking-tight whitespace-nowrap">
-            Circuit Odyssey: Kapil&apos;s Journey
+            {ui.gameTitle}
           </h1>
-          <span className="text-xs font-mono text-[#94A3B8] tabular-nums whitespace-nowrap">
+          <span className="text-xs font-mono text-[#93C5FD] tabular-nums whitespace-nowrap">
             Stages: {unlockedIds.length}/{milestones.length} · XP: {xp}
           </span>
         </div>
@@ -558,7 +571,7 @@ export function JourneyGame({ data, onExitToPortfolio }: JourneyGameProps) {
           <button
             type="button"
             onClick={() => setSoundEnabled((s) => !s)}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#1E293B] text-xs font-medium text-[#E2E8F0] hover:bg-[#334155] transition-colors whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#132338] text-xs font-medium text-[#E2E8F0] hover:bg-[#1E293B] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             aria-label={soundEnabled ? 'Mute sound effects' : 'Unmute sound effects'}
           >
             {soundEnabled ? <Volume2 className="w-3.5 h-3.5" /> : <VolumeX className="w-3.5 h-3.5" />}
@@ -569,7 +582,7 @@ export function JourneyGame({ data, onExitToPortfolio }: JourneyGameProps) {
             <button
               type="button"
               onClick={() => setGameState('PAUSED')}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#1E293B] text-xs font-medium text-[#E2E8F0] hover:bg-[#334155] transition-colors whitespace-nowrap shrink-0"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#132338] text-xs font-medium text-[#E2E8F0] hover:bg-[#1E293B] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
               <Pause className="w-3.5 h-3.5" />
               <span>Pause</span>
@@ -580,7 +593,7 @@ export function JourneyGame({ data, onExitToPortfolio }: JourneyGameProps) {
             <button
               type="button"
               onClick={() => setGameState('PLAYING')}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#2563EB] text-xs font-medium text-white hover:bg-[#1D4ED8] transition-colors whitespace-nowrap shrink-0"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#0039A6] text-xs font-medium text-white hover:bg-[#002D85] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
               <Play className="w-3.5 h-3.5" />
               <span>Resume</span>
@@ -590,7 +603,7 @@ export function JourneyGame({ data, onExitToPortfolio }: JourneyGameProps) {
           <button
             type="button"
             onClick={startGame}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#1E293B] text-xs font-medium text-[#E2E8F0] hover:bg-[#334155] transition-colors whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#132338] text-xs font-medium text-[#E2E8F0] hover:bg-[#1E293B] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
           >
             <RotateCcw className="w-3.5 h-3.5" />
             <span>Restart</span>
@@ -599,15 +612,15 @@ export function JourneyGame({ data, onExitToPortfolio }: JourneyGameProps) {
           <button
             type="button"
             onClick={onExitToPortfolio}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#334155] text-xs font-medium text-[#E2E8F0] hover:bg-[#1E293B] transition-colors whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#334155] text-xs font-medium text-[#E2E8F0] hover:bg-[#132338] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
           >
-            <span>Portfolio View</span>
+            <span>{ui.ctaViewPortfolio}</span>
           </button>
         </div>
       </div>
 
       {/* Main 2D Canvas Stage */}
-      <div className="relative bg-[#0F172A] border-x border-[#1E293B] overflow-hidden">
+      <div className="relative bg-[#091322] border-x border-[#1E293B] overflow-hidden">
         <canvas
           ref={canvasRef}
           className="w-full h-[320px] sm:h-[360px] block"
@@ -616,37 +629,43 @@ export function JourneyGame({ data, onExitToPortfolio }: JourneyGameProps) {
 
         {/* Title Menu Overlay */}
         {gameState === 'TITLE_MENU' && (
-          <div className="absolute inset-0 bg-[#0F172A]/90 backdrop-blur-[2px] flex items-center justify-center p-6">
-            <div className="max-w-lg w-full rounded-2xl bg-[#1E293B] border border-[#334155] p-6 sm:p-8 text-white space-y-5">
-              <div>
-                <p className="text-xs font-mono text-[#93C5FD] mb-1.5">Interactive Engineering Expedition</p>
-                <h2 className="font-display text-2xl font-bold tracking-tight">
-                  Drive the Cartographer Rover Through My Journey
-                </h2>
+          <div className="absolute inset-0 bg-[#091322]/90 backdrop-blur-[2px] flex items-center justify-center p-6">
+            <div className="max-w-lg w-full rounded-2xl bg-[#132338] border border-[#334155] overflow-hidden text-white">
+              <div className="grid grid-cols-3 h-1.5 w-full" aria-hidden="true">
+                <div className="bg-white" />
+                <div className="bg-[#0039A6]" />
+                <div className="bg-[#D52B1E]" />
               </div>
-              <p className="text-sm text-[#CBD5E1] leading-relaxed">
-                Pilot the ESP32 rover across {milestones.length} real milestones from CBSE Jabalpur and SIH prototypes to leading Atal Tinkering Labs across Delhi NCR. Collect signal nodes and reach every hardware beacon.
-              </p>
-              <div className="text-xs font-mono text-[#94A3B8] space-y-1 bg-[#0F172A] rounded-lg p-3.5 border border-[#334155]">
-                <div>Controls: Arrow Keys or A / D to Drive · Space or W to Jump</div>
-                <div>Quick Jump: Click any Stage Waypoint below the track anytime</div>
-              </div>
-              <div className="flex flex-wrap items-center gap-3 pt-1">
-                <button
-                  type="button"
-                  onClick={startGame}
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#2563EB] text-sm font-medium text-white hover:bg-[#1D4ED8] transition-colors whitespace-nowrap"
-                >
-                  <Play className="w-4 h-4" />
-                  <span>Start Game</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={onExitToPortfolio}
-                  className="px-4 py-2.5 rounded-lg border border-[#475569] text-sm font-medium text-[#E2E8F0] hover:bg-[#334155] transition-colors whitespace-nowrap"
-                >
-                  Return to Portfolio
-                </button>
+              <div className="p-6 sm:p-8 space-y-5">
+                <div>
+                  <p className="text-xs font-mono text-[#93C5FD] mb-1.5">{ui.gameMenuKicker}</p>
+                  <h2 className="font-display text-2xl font-bold tracking-tight">
+                    {ui.gameMenuHeading}
+                  </h2>
+                </div>
+                <p className="text-sm text-[#CBD5E1] leading-relaxed">
+                  {ui.gameMenuIntro}
+                </p>
+                <div className="text-xs font-mono text-[#94A3B8] bg-[#091322] rounded-lg p-3.5 border border-[#1E293B]">
+                  {ui.gameControlsHint}
+                </div>
+                <div className="flex flex-wrap items-center gap-3 pt-1">
+                  <button
+                    type="button"
+                    onClick={startGame}
+                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#D52B1E] text-sm font-medium text-white hover:bg-[#B82217] transition-colors whitespace-nowrap cursor-pointer"
+                  >
+                    <Play className="w-4 h-4" />
+                    <span>{ui.gameStartButton}</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={onExitToPortfolio}
+                    className="px-4 py-2.5 rounded-lg border border-[#475569] text-sm font-medium text-[#E2E8F0] hover:bg-[#1E293B] transition-colors whitespace-nowrap cursor-pointer"
+                  >
+                    {ui.ctaViewPortfolio}
+                  </button>
+                </div>
               </div>
             </div>
           </div>
@@ -654,24 +673,24 @@ export function JourneyGame({ data, onExitToPortfolio }: JourneyGameProps) {
 
         {/* Pause Overlay */}
         {gameState === 'PAUSED' && (
-          <div className="absolute inset-0 bg-[#0F172A]/80 flex items-center justify-center p-6">
-            <div className="rounded-2xl bg-[#1E293B] border border-[#334155] p-6 text-center text-white space-y-4 max-w-sm w-full">
-              <h2 className="font-display text-xl font-bold">Expedition Paused</h2>
+          <div className="absolute inset-0 bg-[#091322]/85 flex items-center justify-center p-6">
+            <div className="rounded-2xl bg-[#132338] border border-[#334155] p-6 text-center text-white space-y-4 max-w-sm w-full">
+              <h2 className="font-display text-xl font-bold">Mission Paused</h2>
               <p className="text-sm text-[#CBD5E1]">
-                Resume driving or jump directly to any stage below.
+                Resume driving or jump directly to any stage waypoint below.
               </p>
               <div className="flex items-center justify-center gap-3">
                 <button
                   type="button"
                   onClick={() => setGameState('PLAYING')}
-                  className="px-4 py-2 rounded-lg bg-[#2563EB] text-sm font-medium text-white hover:bg-[#1D4ED8]"
+                  className="px-4 py-2 rounded-lg bg-[#0039A6] text-sm font-medium text-white hover:bg-[#002D85]"
                 >
                   Resume
                 </button>
                 <button
                   type="button"
                   onClick={startGame}
-                  className="px-4 py-2 rounded-lg border border-[#475569] text-sm font-medium text-[#E2E8F0] hover:bg-[#334155]"
+                  className="px-4 py-2 rounded-lg border border-[#475569] text-sm font-medium text-[#E2E8F0] hover:bg-[#1E293B]"
                 >
                   Restart
                 </button>
@@ -682,12 +701,12 @@ export function JourneyGame({ data, onExitToPortfolio }: JourneyGameProps) {
 
         {/* Victory Overlay */}
         {gameState === 'VICTORY' && (
-          <div className="absolute inset-0 bg-[#0F172A]/90 flex items-center justify-center p-6">
-            <div className="rounded-2xl bg-[#1E293B] border border-[#10B981]/50 p-6 sm:p-8 text-center text-white space-y-4 max-w-md w-full">
-              <div className="w-12 h-12 rounded-full bg-[#10B981]/15 text-[#10B981] flex items-center justify-center mx-auto">
+          <div className="absolute inset-0 bg-[#091322]/90 flex items-center justify-center p-6">
+            <div className="rounded-2xl bg-[#132338] border border-[#0039A6] p-6 sm:p-8 text-center text-white space-y-4 max-w-md w-full">
+              <div className="w-12 h-12 rounded-full bg-[#D52B1E]/20 text-[#FCA5A5] flex items-center justify-center mx-auto">
                 <Award className="w-6 h-6" />
               </div>
-              <h2 className="font-display text-2xl font-bold">Journey Complete</h2>
+              <h2 className="font-display text-2xl font-bold">{ui.gameVictoryTitle}</h2>
               <p className="text-sm text-[#CBD5E1] leading-relaxed">
                 All {milestones.length} engineering milestones unlocked with {xp} total XP collected across hardware prototypes, hackathons, and ATL Labs.
               </p>
@@ -695,16 +714,16 @@ export function JourneyGame({ data, onExitToPortfolio }: JourneyGameProps) {
                 <button
                   type="button"
                   onClick={startGame}
-                  className="px-5 py-2.5 rounded-lg bg-[#2563EB] text-sm font-medium text-white hover:bg-[#1D4ED8]"
+                  className="px-5 py-2.5 rounded-lg bg-[#D52B1E] text-sm font-medium text-white hover:bg-[#B82217]"
                 >
-                  Play Again
+                  {ui.gameVictoryButton}
                 </button>
                 <button
                   type="button"
                   onClick={onExitToPortfolio}
-                  className="px-4 py-2.5 rounded-lg border border-[#475569] text-sm font-medium text-[#E2E8F0] hover:bg-[#334155]"
+                  className="px-4 py-2.5 rounded-lg border border-[#475569] text-sm font-medium text-[#E2E8F0] hover:bg-[#1E293B]"
                 >
-                  Return to Portfolio
+                  {ui.ctaViewPortfolio}
                 </button>
               </div>
             </div>
@@ -713,8 +732,7 @@ export function JourneyGame({ data, onExitToPortfolio }: JourneyGameProps) {
       </div>
 
       {/* Controls & Waypoint Bar */}
-      <div className="bg-[#1E293B] border border-t-0 border-[#334155] px-5 py-3 flex flex-wrap items-center justify-between gap-4 text-white">
-        {/* Touch/Mouse Rover Controls */}
+      <div className="bg-[#132338] border border-t-0 border-[#1E293B] px-5 py-3 flex flex-wrap items-center justify-between gap-4 text-white">
         <div className="flex items-center gap-2">
           <button
             type="button"
@@ -726,7 +744,7 @@ export function JourneyGame({ data, onExitToPortfolio }: JourneyGameProps) {
               keysRef.current.left = true;
             }}
             onTouchEnd={() => (keysRef.current.left = false)}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#0F172A] border border-[#334155] text-xs font-medium hover:border-[#60A5FA] active:bg-[#2563EB] select-none"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#091322] border border-[#334155] text-xs font-medium hover:border-[#93C5FD] active:bg-[#0039A6] select-none cursor-pointer"
           >
             <ArrowLeft className="w-4 h-4" />
             <span>Drive Left</span>
@@ -742,7 +760,7 @@ export function JourneyGame({ data, onExitToPortfolio }: JourneyGameProps) {
               keysRef.current.jump = true;
             }}
             onTouchEnd={() => (keysRef.current.jump = false)}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#2563EB] text-xs font-medium hover:bg-[#1D4ED8] select-none"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#D52B1E] text-xs font-medium hover:bg-[#B82217] select-none cursor-pointer"
           >
             <ArrowUp className="w-4 h-4" />
             <span>Jump</span>
@@ -758,14 +776,13 @@ export function JourneyGame({ data, onExitToPortfolio }: JourneyGameProps) {
               keysRef.current.right = true;
             }}
             onTouchEnd={() => (keysRef.current.right = false)}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#0F172A] border border-[#334155] text-xs font-medium hover:border-[#60A5FA] active:bg-[#2563EB] select-none"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#091322] border border-[#334155] text-xs font-medium hover:border-[#93C5FD] active:bg-[#0039A6] select-none cursor-pointer"
           >
             <span>Drive Right</span>
             <ArrowRight className="w-4 h-4" />
           </button>
         </div>
 
-        {/* Stage Waypoint Stepper */}
         <div className="flex flex-wrap items-center gap-1.5">
           {milestones.map((ms, idx) => {
             const unlocked = unlockedIds.includes(ms.id);
@@ -775,12 +792,12 @@ export function JourneyGame({ data, onExitToPortfolio }: JourneyGameProps) {
                 key={ms.id}
                 type="button"
                 onClick={() => jumpToStage(idx)}
-                className={`px-2.5 py-1.5 rounded-md text-xs font-mono tabular-nums transition-colors whitespace-nowrap shrink-0 ${
+                className={`px-2.5 py-1.5 rounded-md text-xs font-mono tabular-nums transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   isCurrent
-                    ? 'bg-[#2563EB] text-white'
+                    ? 'bg-[#D52B1E] text-white'
                     : unlocked
-                      ? 'bg-[#10B981]/20 text-[#6EE7B7] hover:bg-[#10B981]/30'
-                      : 'bg-[#0F172A] text-[#94A3B8] hover:text-white'
+                      ? 'bg-[#0039A6] text-white hover:bg-[#002D85]'
+                      : 'bg-[#091322] text-[#94A3B8] hover:text-white'
                 }`}
               >
                 0{ms.stageNumber}
@@ -792,36 +809,36 @@ export function JourneyGame({ data, onExitToPortfolio }: JourneyGameProps) {
 
       {/* Synchronized Milestone Story Card Below Canvas */}
       {activeMilestone && (
-        <div className="rounded-b-2xl bg-white border border-t-0 border-[#E4E4E7] p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div className="rounded-b-2xl bg-white border border-t-0 border-[#D6DCE5] p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           <div className="lg:col-span-7 space-y-3">
-            <div className="flex flex-wrap items-center gap-2 text-xs font-mono text-[#52525B] tabular-nums">
+            <div className="flex flex-wrap items-center gap-2 text-xs font-mono text-[#475569] tabular-nums">
               <span>Stage {activeMilestone.stageNumber} of {milestones.length}</span>
               <span aria-hidden="true">·</span>
               <span>{activeMilestone.era}</span>
               <span aria-hidden="true">·</span>
-              <span>{activeMilestone.hardwareBadge}</span>
+              <span className="text-[#0039A6]">{activeMilestone.hardwareBadge}</span>
             </div>
-            <h3 className="font-display text-2xl font-bold tracking-tight text-[#111827]">
+            <h3 className="font-display text-2xl font-bold tracking-tight text-[#0D1B2A]">
               {activeMilestone.title}
             </h3>
-            <p className="text-sm font-medium text-[#2563EB] flex items-center gap-1.5">
+            <p className="text-sm font-medium text-[#D52B1E] flex items-center gap-1.5">
               <MapPin className="w-4 h-4 shrink-0" />
               <span>{activeMilestone.subtitle} · {activeMilestone.location}</span>
             </p>
-            <p className="text-[15px] leading-relaxed text-[#27272A]">
+            <p className="text-[15px] leading-relaxed text-[#1E293B]">
               {activeMilestone.story}
             </p>
           </div>
 
-          <div className="lg:col-span-5 bg-[#F8F9FA] rounded-xl border border-[#E4E4E7] p-5 space-y-3">
-            <div className="flex items-center justify-between text-xs font-mono text-[#52525B]">
-              <span>Stage Achievements</span>
-              <span className="tabular-nums">+{activeMilestone.xpReward} XP</span>
+          <div className="lg:col-span-5 bg-[#F6F7FA] rounded-xl border border-[#D6DCE5] p-5 space-y-3">
+            <div className="flex items-center justify-between text-xs font-mono text-[#475569]">
+              <span>{ui.gameStageAchievementsLabel}</span>
+              <span className="tabular-nums text-[#0039A6] font-semibold">+{activeMilestone.xpReward} XP</span>
             </div>
             <ul className="space-y-2.5">
               {activeMilestone.highlights.map((item, idx) => (
-                <li key={idx} className="text-sm text-[#111827] flex items-start gap-2.5">
-                  <CheckCircle2 className="w-4 h-4 text-[#10B981] shrink-0 mt-0.5" />
+                <li key={idx} className="text-sm text-[#0D1B2A] flex items-start gap-2.5">
+                  <CheckCircle2 className="w-4 h-4 text-[#0039A6] shrink-0 mt-0.5" />
                   <span>{item}</span>
                 </li>
               ))}
@@ -831,7 +848,7 @@ export function JourneyGame({ data, onExitToPortfolio }: JourneyGameProps) {
                 type="button"
                 disabled={activeMilestoneIndex === 0}
                 onClick={() => jumpToStage(activeMilestoneIndex - 1)}
-                className="px-3 py-1.5 rounded-md border border-[#D4D4D8] bg-white text-xs font-medium text-[#111827] disabled:opacity-40 hover:border-[#111827]"
+                className="px-3 py-1.5 rounded-md border border-[#CBD5E1] bg-white text-xs font-medium text-[#0D1B2A] disabled:opacity-40 hover:border-[#0039A6] cursor-pointer"
               >
                 Previous Stage
               </button>
@@ -839,7 +856,7 @@ export function JourneyGame({ data, onExitToPortfolio }: JourneyGameProps) {
                 type="button"
                 disabled={activeMilestoneIndex >= milestones.length - 1}
                 onClick={() => jumpToStage(activeMilestoneIndex + 1)}
-                className="px-3 py-1.5 rounded-md bg-[#111827] text-xs font-medium text-white disabled:opacity-40 hover:bg-[#27272A]"
+                className="px-3 py-1.5 rounded-md bg-[#0039A6] text-xs font-medium text-white disabled:opacity-40 hover:bg-[#002D85] cursor-pointer"
               >
                 Next Stage
               </button>
