@@ -1,8 +1,13 @@
-import { useEffect, useRef, useState } from 'react';
-import { HiddenEditorModal } from './components/HiddenEditorModal';
-import { JourneyGame } from './components/JourneyGame';
+import { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import { PortfolioView } from './components/PortfolioView';
 import { DEFAULT_PORTFOLIO, sanitizePortfolio, type PortfolioData } from './data/defaultPortfolio';
+
+const JourneyGame = lazy(() =>
+  import('./components/JourneyGame').then((m) => ({ default: m.JourneyGame }))
+);
+const HiddenEditorModal = lazy(() =>
+  import('./components/HiddenEditorModal').then((m) => ({ default: m.HiddenEditorModal }))
+);
 
 type ViewMode = 'portfolio' | 'game';
 
@@ -166,23 +171,35 @@ export default function App() {
             }}
           />
         ) : (
-          <JourneyGame
-            data={portfolio}
-            onExitToPortfolio={() => {
-              setViewMode('portfolio');
-              window.scrollTo({ top: 0, behavior: 'smooth' });
-            }}
-          />
+          <Suspense
+            fallback={
+              <div className="max-w-[1200px] mx-auto px-6 py-16 text-sm text-[#475569]">
+                Loading mission telemetry...
+              </div>
+            }
+          >
+            <JourneyGame
+              data={portfolio}
+              onExitToPortfolio={() => {
+                setViewMode('portfolio');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }}
+            />
+          </Suspense>
         )}
       </div>
 
       {/* Silent Easter Egg Editor (only renders when triggered via typed keyword) */}
-      <HiddenEditorModal
-        isOpen={editorOpen}
-        data={portfolio}
-        onClose={() => setEditorOpen(false)}
-        onSaveData={(updated) => setPortfolio(updated)}
-      />
+      {editorOpen && (
+        <Suspense fallback={null}>
+          <HiddenEditorModal
+            isOpen={editorOpen}
+            data={portfolio}
+            onClose={() => setEditorOpen(false)}
+            onSaveData={(updated) => setPortfolio(updated)}
+          />
+        </Suspense>
+      )}
     </div>
   );
 }
