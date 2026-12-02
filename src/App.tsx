@@ -15,23 +15,6 @@ export default function App() {
   const keyBufferRef = useRef('');
 
   useEffect(() => {
-    let active = true;
-    fetch('/api/portfolio')
-      .then((res) => (res.ok ? res.json() : null))
-      .then((payload) => {
-        if (active && payload) {
-          setPortfolio(sanitizePortfolio(payload));
-        }
-      })
-      .catch(() => {
-        // Keep DEFAULT_PORTFOLIO immediately available
-      });
-    return () => {
-      active = false;
-    };
-  }, []);
-
-  useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       const target = e.target as HTMLElement | null;
       if (
