@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Download, Lock, Plus, RotateCcw, Save, Trash2, Upload, X } from 'lucide-react';
+import { Download, KeyRound, Lock, Plus, RotateCcw, Save, Trash2, Upload, X } from 'lucide-react';
 import type { PortfolioData, UiTextConfig } from '../data/defaultPortfolio';
 import { sanitizePortfolio } from '../data/defaultPortfolio';
 
@@ -17,6 +17,7 @@ type EditorTab =
   | 'projects'
   | 'skills'
   | 'activities'
+  | 'security'
   | 'json';
 
 const UI_TEXT_GROUPS: { title: string; fields: { key: keyof UiTextConfig; label: string; multiline?: boolean }[] }[] = [
@@ -72,11 +73,19 @@ export function HiddenEditorModal({
   const [token, setToken] = useState<string | null>(null);
   const [authConfigured, setAuthConfigured] = useState<boolean | null>(null);
   const [usingEnvPasscode, setUsingEnvPasscode] = useState(false);
+  const [serverUnavailable, setServerUnavailable] = useState(false);
 
   const [passcode, setPasscode] = useState('');
   const [confirmPasscode, setConfirmPasscode] = useState('');
   const [authError, setAuthError] = useState('');
   const [authBusy, setAuthBusy] = useState(false);
+
+  const [currentPasscode, setCurrentPasscode] = useState('');
+  const [newPasscode, setNewPasscode] = useState('');
+  const [confirmNewPasscode, setConfirmNewPasscode] = useState('');
+  const [passcodeError, setPasscodeError] = useState('');
+  const [passcodeSuccess, setPasscodeSuccess] = useState('');
+  const [passcodeBusy, setPasscodeBusy] = useState(false);
 
   const [activeTab, setActiveTab] = useState<EditorTab>('profile');
   const [draft, setDraft] = useState<PortfolioData>(() => structuredClone(data));
@@ -89,16 +98,23 @@ export function HiddenEditorModal({
     setDraft(structuredClone(data));
     setRawJson(JSON.stringify(data, null, 2));
     setAuthError('');
+    setPasscodeError('');
+    setPasscodeSuccess('');
     setStatusMessage('');
+    setServerUnavailable(false);
 
     fetch('/api/admin/status')
-      .then((res) => res.json())
+      .then((res) => {
+        if (!res.ok) throw new Error('Status check failed');
+        return res.json();
+      })
       .then((info: { configured?: boolean; usingEnvPasscode?: boolean }) => {
         setAuthConfigured(Boolean(info.configured));
         setUsingEnvPasscode(Boolean(info.usingEnvPasscode));
       })
       .catch(() => {
-        setAuthConfigured(true);
+        setServerUnavailable(true);
+        setAuthConfigured(false);
       });
   }, [isOpen, data]);
 
@@ -267,10 +283,71 @@ export function HiddenEditorModal({
     e.target.value = '';
   };
 
+  const handleChangePasscode = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!token) return;
+    setPasscodeError('');
+    setPasscodeSuccess('');
+
+    if (!currentPasscode.trim()) {
+      setPasscodeError('Enter your current passcode.');
+      return;
+    }
+    if (newPasscode.trim().length < 6 || newPasscode.trim().length > 128) {
+      setPasscodeError('New passcode must be between 6 and 128 characters.');
+      return;
+    }
+    if (newPasscode.trim() !== confirmNewPasscode.trim()) {
+      setPasscodeError('New passcodes do not match.');
+      return;
+    }
+
+    setPasscodeBusy(true);
+    try {
+      const res = await fetch('/api/admin/change-passcode', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${token}`
+        },
+        body: JSON.stringify({
+          currentPasscode: currentPasscode.trim(),
+          newPasscode: newPasscode.trim()
+        })
+      });
+      const body = (await res.json()) as { ok?: boolean; token?: string; error?: string };
+      if (res.status === 401) {
+        setToken(null);
+        setAuthError('Session expired. Please re-enter passcode.');
+        return;
+      }
+      if (!res.ok) {
+        setPasscodeError(body.error || 'Could not update passcode.');
+        return;
+      }
+      if (body.token) {
+        setToken(body.token);
+      }
+      setCurrentPasscode('');
+      setNewPasscode('');
+      setConfirmNewPasscode('');
+      setPasscodeSuccess('New passcode saved. Use it the next time you unlock the workbench.');
+    } catch {
+      setPasscodeError('Network error while updating passcode.');
+    } finally {
+      setPasscodeBusy(false);
+    }
+  };
+
   const lockAndClose = () => {
     setToken(null);
     setPasscode('');
     setConfirmPasscode('');
+    setCurrentPasscode('');
+    setNewPasscode('');
+    setConfirmNewPasscode('');
+    setPasscodeError('');
+    setPasscodeSuccess('');
     onClose();
   };
 
@@ -305,6 +382,15 @@ export function HiddenEditorModal({
           <div className="p-6 sm:p-8 max-w-md mx-auto w-full">
             {authConfigured === null ? (
               <p className="text-sm text-[#475569]">Checking configuration...</p>
+            ) : serverUnavailable ? (
+              <div className="space-y-3">
+                <h3 className="font-display text-lg font-bold text-[#0D1B2A]">
+                  Backend Server Unavailable
+                </h3>
+                <p className="text-sm text-[#475569]">
+                  Passcode setup and live saving require the Node backend server (`npm run dev` or `npm run start`). Static deployments serve default portfolio data in read-only mode.
+                </p>
+              </div>
             ) : !authConfigured ? (
               <form onSubmit={handleClaim} className="space-y-4">
                 <div>
@@ -397,6 +483,7 @@ export function HiddenEditorModal({
                   ['projects', 'Projects'],
                   ['skills', 'Skills & Edu'],
                   ['activities', 'Activities'],
+                  ['security', 'Passcode'],
                   ['json', 'Raw JSON']
                 ] as [EditorTab, string][]
               ).map(([key, label]) => (
@@ -552,7 +639,7 @@ export function HiddenEditorModal({
               {activeTab === 'uiText' && (
                 <div className="space-y-6">
                   <p className="text-xs text-[#475569]">
-                    Customize every navigation link, section kicker, heading, button label, contact line, and game prompt across the entire site.
+                    Customize every navigation link, section kicker, heading, button label, and contact line across the entire site.
                   </p>
                   {UI_TEXT_GROUPS.map((group) => (
                     <div key={group.title} className="p-4 rounded-xl border border-[#D6DCE5] space-y-3">
@@ -1150,6 +1237,72 @@ export function HiddenEditorModal({
                 </div>
               )}
 
+
+              {activeTab === 'security' && (
+                <div className="max-w-md space-y-5">
+                  <div className="flex items-start gap-3 p-4 rounded-xl border border-[#D6DCE5] bg-[#F6F7FA]">
+                    <KeyRound className="w-5 h-5 text-[#0039A6] shrink-0 mt-0.5" />
+                    <div>
+                      <h3 className="text-sm font-bold text-[#0D1B2A]">Workbench Passcode</h3>
+                      <p className="text-xs text-[#475569] mt-1">
+                        {usingEnvPasscode
+                          ? 'Your passcode is currently controlled by the PORTFOLIO_ADMIN_PASSCODE environment secret. Update it in your hosting Secrets/Environment Variables settings.'
+                          : 'Set a new private passcode here. Your passcode is hashed on the server and replaces your previous workbench passcode.'}
+                      </p>
+                    </div>
+                  </div>
+
+                  {!usingEnvPasscode && (
+                    <form onSubmit={handleChangePasscode} className="space-y-4">
+                      <div>
+                        <label className="block text-xs font-medium text-[#334155] mb-1">
+                          Current Passcode
+                        </label>
+                        <input
+                          type="password"
+                          value={currentPasscode}
+                          onChange={(e) => setCurrentPasscode(e.target.value)}
+                          className="w-full px-3.5 py-2 rounded-lg border border-[#CBD5E1] text-sm focus:outline-none focus:border-[#0039A6]"
+                          placeholder="Enter current passcode"
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-xs font-medium text-[#334155] mb-1">
+                          New Passcode (min 6 characters)
+                        </label>
+                        <input
+                          type="password"
+                          value={newPasscode}
+                          onChange={(e) => setNewPasscode(e.target.value)}
+                          className="w-full px-3.5 py-2 rounded-lg border border-[#CBD5E1] text-sm focus:outline-none focus:border-[#0039A6]"
+                          placeholder="Enter new passcode"
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-xs font-medium text-[#334155] mb-1">
+                          Confirm New Passcode
+                        </label>
+                        <input
+                          type="password"
+                          value={confirmNewPasscode}
+                          onChange={(e) => setConfirmNewPasscode(e.target.value)}
+                          className="w-full px-3.5 py-2 rounded-lg border border-[#CBD5E1] text-sm focus:outline-none focus:border-[#0039A6]"
+                          placeholder="Re-enter new passcode"
+                        />
+                      </div>
+                      {passcodeError && <p className="text-xs text-[#D52B1E]">{passcodeError}</p>}
+                      {passcodeSuccess && <p className="text-xs text-[#0039A6] font-medium">{passcodeSuccess}</p>}
+                      <button
+                        type="submit"
+                        disabled={passcodeBusy}
+                        className="px-4 py-2 rounded-lg bg-[#0039A6] text-white text-xs font-medium hover:bg-[#002D85] disabled:opacity-50 cursor-pointer"
+                      >
+                        {passcodeBusy ? 'Updating...' : 'Set New Passcode'}
+                      </button>
+                    </form>
+                  )}
+                </div>
+              )}
 
               {activeTab === 'json' && (
                 <div className="space-y-3">

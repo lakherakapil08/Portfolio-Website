@@ -173,8 +173,74 @@ async function startServer() {
       hash,
       claimedAt: new Date().toISOString()
     };
-    fs.writeFileSync(AUTH_FILE, JSON.stringify(record, null, 2), { encoding: 'utf8', flag: 'wx' });
+    try {
+      fs.writeFileSync(AUTH_FILE, JSON.stringify(record, null, 2), { encoding: 'utf8', flag: 'wx' });
+    } catch (err) {
+      const code = (err as NodeJS.ErrnoException)?.code;
+      if (code === 'EEXIST') {
+        res.status(409).json({ error: 'Passcode has already been claimed.' });
+        return;
+      }
+      throw err;
+    }
     res.json({ token: signToken() });
+  });
+
+  app.post('/api/admin/change-passcode', (req, res) => {
+    if (!verifyToken(req.headers.authorization)) {
+      res.status(401).json({ error: 'Unauthorized or expired session.' });
+      return;
+    }
+    const clientIp = req.ip || 'local';
+    if (!checkRateLimit(clientIp)) {
+      res.status(429).json({ error: 'Too many attempts. Please wait a few minutes.' });
+      return;
+    }
+    const envPasscode = getEnvPasscode();
+    if (envPasscode) {
+      res.status(409).json({
+        error: 'Passcode is controlled by PORTFOLIO_ADMIN_PASSCODE in environment secrets.'
+      });
+      return;
+    }
+
+    const currentPasscode =
+      typeof req.body?.currentPasscode === 'string' ? req.body.currentPasscode.trim() : '';
+    const newPasscode =
+      typeof req.body?.newPasscode === 'string' ? req.body.newPasscode.trim() : '';
+
+    if (!currentPasscode) {
+      res.status(400).json({ error: 'Current passcode is required.' });
+      return;
+    }
+    if (newPasscode.length < 6 || newPasscode.length > 128) {
+      res.status(400).json({ error: 'New passcode must be between 6 and 128 characters.' });
+      return;
+    }
+
+    const diskAuth = readAuthFromDisk();
+    if (!diskAuth) {
+      res.status(409).json({ error: 'No saved passcode found. Refresh and claim a passcode first.' });
+      return;
+    }
+    if (!verifyScryptPasscode(currentPasscode, diskAuth)) {
+      res.status(403).json({ error: 'Current passcode is incorrect.' });
+      return;
+    }
+
+    ensureDataDir();
+    const salt = crypto.randomBytes(16).toString('hex');
+    const hash = crypto.scryptSync(newPasscode, salt, 64).toString('hex');
+    const record: StoredAdminAuth = {
+      salt,
+      hash,
+      claimedAt: new Date().toISOString()
+    };
+    const tmpAuthFile = `${AUTH_FILE}.tmp`;
+    fs.writeFileSync(tmpAuthFile, JSON.stringify(record, null, 2), 'utf8');
+    fs.renameSync(tmpAuthFile, AUTH_FILE);
+
+    res.json({ ok: true, token: signToken() });
   });
 
   app.post('/api/admin/verify', (req, res) => {
