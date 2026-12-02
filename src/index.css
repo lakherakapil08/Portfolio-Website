@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 @theme {
-  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
-  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Russo One", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "PT Sans", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 }
 
@@ -10,10 +10,13 @@
   html {
     font-family: var(--font-sans);
     scroll-behavior: smooth;
+    background-color: #F8F7F4;
+    color: #0D1B2A;
   }
 
   h1, h2, h3, .font-display {
     font-family: var(--font-display);
+    font-weight: 400;
   }
 
   .tabular-nums {
@@ -22,14 +25,72 @@
 }
 
 .blueprint-grid {
+  background-color: #F8F7F4;
   background-image:
-    linear-gradient(to right, rgba(0, 57, 166, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(0, 57, 166, 0.045) 1px, transparent 1px);
-  background-size: 36px 36px;
+    linear-gradient(to right, rgba(0, 57, 166, 0.065) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 57, 166, 0.065) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+.dossier-heading {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.045em;
+}
+
+.telemetry-card {
+  border-radius: 2px;
+  border: 1.5px solid #0039A6;
+  background-color: #FFFFFF;
+  transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 160ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.telemetry-card:hover,
+.telemetry-card:focus-visible {
+  transform: translate(-2px, -2px);
+  box-shadow: 4px 4px 0px #D52B1E;
+}
+
+.telemetry-stamp {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1.2;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 2px 7px;
+  border: 1px solid #0039A6;
+  border-radius: 2px;
+  background-color: #F8F7F4;
+  color: #0039A6;
+}
+
+@keyframes signal-blink {
+  0%, 49% {
+    opacity: 1;
+  }
+  50%, 100% {
+    opacity: 0.25;
+  }
+}
+
+.signal-led {
+  animation: signal-blink 1.4s steps(1, end) infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+  .telemetry-card,
+  .telemetry-card:hover,
+  .telemetry-card:focus-visible {
+    transition: none;
+    transform: none;
+  }
+  .signal-led {
+    animation: none;
   }
 }

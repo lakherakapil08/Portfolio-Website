@@ -17,7 +17,6 @@ type EditorTab =
   | 'projects'
   | 'skills'
   | 'activities'
-  | 'journey'
   | 'json';
 
 const UI_TEXT_GROUPS: { title: string; fields: { key: keyof UiTextConfig; label: string; multiline?: boolean }[] }[] = [
@@ -29,10 +28,7 @@ const UI_TEXT_GROUPS: { title: string; fields: { key: keyof UiTextConfig; label:
       { key: 'navSkills', label: 'Nav Link 3 (Skills)' },
       { key: 'navEducation', label: 'Nav Link 4 (Education)' },
       { key: 'navActivities', label: 'Nav Link 5 (Activities)' },
-      { key: 'ctaPlayJourney', label: 'Top Bar Action (Play Mode)' },
-      { key: 'ctaViewPortfolio', label: 'Top Bar Action (Portfolio Mode)' },
-      { key: 'heroPrimaryCta', label: 'Hero Primary Button' },
-      { key: 'heroSecondaryCta', label: 'Hero Secondary Button' }
+      { key: 'heroPrimaryCta', label: 'Hero Primary Button' }
     ]
   },
   {
@@ -52,7 +48,7 @@ const UI_TEXT_GROUPS: { title: string; fields: { key: keyof UiTextConfig; label:
     ]
   },
   {
-    title: 'Activities, Contact & Footer',
+    title: 'Activities & Contact',
     fields: [
       { key: 'activitiesKicker', label: 'Activities Kicker' },
       { key: 'activitiesHeading', label: 'Activities Heading' },
@@ -62,22 +58,7 @@ const UI_TEXT_GROUPS: { title: string; fields: { key: keyof UiTextConfig; label:
       { key: 'languagesLabel', label: 'Languages Label' },
       { key: 'hobbiesLabel', label: 'Hobbies Label' },
       { key: 'contactHeading', label: 'Contact Section Heading' },
-      { key: 'contactDescription', label: 'Contact Section Description', multiline: true },
-      { key: 'footerPlayCta', label: 'Footer Journey Link Text' }
-    ]
-  },
-  {
-    title: 'Journey Game Copy',
-    fields: [
-      { key: 'gameTitle', label: 'Game Header Title' },
-      { key: 'gameMenuKicker', label: 'Game Title Menu Kicker' },
-      { key: 'gameMenuHeading', label: 'Game Title Menu Heading' },
-      { key: 'gameMenuIntro', label: 'Game Title Menu Intro', multiline: true },
-      { key: 'gameControlsHint', label: 'Game Controls Hint' },
-      { key: 'gameStartButton', label: 'Game Start Button' },
-      { key: 'gameVictoryTitle', label: 'Game Victory Heading' },
-      { key: 'gameVictoryButton', label: 'Game Victory Replay Button' },
-      { key: 'gameStageAchievementsLabel', label: 'Stage Achievements Header' }
+      { key: 'contactDescription', label: 'Contact Section Description', multiline: true }
     ]
   }
 ];
@@ -416,7 +397,6 @@ export function HiddenEditorModal({
                   ['projects', 'Projects'],
                   ['skills', 'Skills & Edu'],
                   ['activities', 'Activities'],
-                  ['journey', 'Journey Game'],
                   ['json', 'Raw JSON']
                 ] as [EditorTab, string][]
               ).map(([key, label]) => (
@@ -1170,138 +1150,6 @@ export function HiddenEditorModal({
                 </div>
               )}
 
-              {activeTab === 'journey' && (
-                <div className="space-y-4">
-                  <div className="flex justify-end">
-                    <button
-                      type="button"
-                      onClick={() =>
-                        setDraft({
-                          ...draft,
-                          journeyMilestones: [
-                            ...draft.journeyMilestones,
-                            {
-                              id: `stage-${Date.now()}`,
-                              stageNumber: draft.journeyMilestones.length + 1,
-                              era: '2026',
-                              title: 'New Milestone',
-                              subtitle: 'Subtitle',
-                              location: 'India',
-                              nodeType: 'circuit',
-                              hardwareBadge: 'ESP32',
-                              story: 'Milestone story',
-                              highlights: ['Achievement 1'],
-                              xpReward: 150
-                            }
-                          ]
-                        })
-                      }
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#0039A6] text-white text-xs font-medium"
-                    >
-                      <Plus className="w-3.5 h-3.5" /> Add Milestone Stage
-                    </button>
-                  </div>
-                  {draft.journeyMilestones.map((ms, idx) => (
-                    <div key={ms.id} className="p-4 rounded-xl border border-[#D6DCE5] space-y-3">
-                      <div className="flex justify-between items-center">
-                        <span className="text-xs font-mono text-[#64748B]">Stage #{ms.stageNumber}</span>
-                        <button
-                          type="button"
-                          onClick={() =>
-                            setDraft({
-                              ...draft,
-                              journeyMilestones: draft.journeyMilestones
-                                .filter((_, i) => i !== idx)
-                                .map((item, i) => ({ ...item, stageNumber: i + 1 }))
-                            })
-                          }
-                          className="text-xs text-[#D52B1E]"
-                        >
-                          Remove
-                        </button>
-                      </div>
-                      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                        <Field
-                          label="Era"
-                          value={ms.era}
-                          onChange={(v) => {
-                            const next = [...draft.journeyMilestones];
-                            next[idx] = { ...ms, era: v };
-                            setDraft({ ...draft, journeyMilestones: next });
-                          }}
-                        />
-                        <Field
-                          label="Title"
-                          value={ms.title}
-                          onChange={(v) => {
-                            const next = [...draft.journeyMilestones];
-                            next[idx] = { ...ms, title: v };
-                            setDraft({ ...draft, journeyMilestones: next });
-                          }}
-                        />
-                        <Field
-                          label="Hardware Badge"
-                          value={ms.hardwareBadge}
-                          onChange={(v) => {
-                            const next = [...draft.journeyMilestones];
-                            next[idx] = { ...ms, hardwareBadge: v };
-                            setDraft({ ...draft, journeyMilestones: next });
-                          }}
-                        />
-                        <Field
-                          label="Subtitle"
-                          value={ms.subtitle}
-                          onChange={(v) => {
-                            const next = [...draft.journeyMilestones];
-                            next[idx] = { ...ms, subtitle: v };
-                            setDraft({ ...draft, journeyMilestones: next });
-                          }}
-                        />
-                        <Field
-                          label="Location"
-                          value={ms.location}
-                          onChange={(v) => {
-                            const next = [...draft.journeyMilestones];
-                            next[idx] = { ...ms, location: v };
-                            setDraft({ ...draft, journeyMilestones: next });
-                          }}
-                        />
-                        <Field
-                          label="XP Reward"
-                          value={String(ms.xpReward)}
-                          onChange={(v) => {
-                            const num = Number.parseInt(v, 10);
-                            const next = [...draft.journeyMilestones];
-                            next[idx] = { ...ms, xpReward: Number.isFinite(num) ? num : 100 };
-                            setDraft({ ...draft, journeyMilestones: next });
-                          }}
-                        />
-                      </div>
-                      <TextAreaField
-                        label="Story"
-                        value={ms.story}
-                        onChange={(v) => {
-                          const next = [...draft.journeyMilestones];
-                          next[idx] = { ...ms, story: v };
-                          setDraft({ ...draft, journeyMilestones: next });
-                        }}
-                      />
-                      <TextAreaField
-                        label="Highlights (one per line)"
-                        value={ms.highlights.join('\n')}
-                        onChange={(v) => {
-                          const next = [...draft.journeyMilestones];
-                          next[idx] = {
-                            ...ms,
-                            highlights: v.split('\n').map((s) => s.trim()).filter(Boolean)
-                          };
-                          setDraft({ ...draft, journeyMilestones: next });
-                        }}
-                      />
-                    </div>
-                  ))}
-                </div>
-              )}
 
               {activeTab === 'json' && (
                 <div className="space-y-3">
