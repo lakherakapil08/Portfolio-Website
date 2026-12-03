@@ -323,67 +323,46 @@ export const DEFAULT_PORTFOLIO: PortfolioData = {
     },
     {
       "id": "sk-prog",
-      "category": "Programming",
+      "category": "Microcontrollers & Hardware",
       "items": [
-        "Arduino IDE",
-        "Scratch",
-        "MIT App Inventor",
-        "Python (Basics)"
+        "STM32 Series",
+        "ESP32 / ESP32-C3 / ESP8266",
+        "Arduino (Uno / Nano / Mega)",
+        "Raspberry Pi 5 (SBC)",
+        "Hardware Debugging"
       ]
     },
     {
       "id": "sk-elec",
-      "category": "Electronics",
+      "category": " Software, IDEs & Simulation",
       "items": [
-        "Circuit Design",
-        "Sensors",
-        "IoT Systems",
-        "Embedded Programming"
+        "STM32CubeIDE",
+        "Arduino IDE",
+        "ESP-IDF / ESP IDE",
+        "Wokwi Simulator",
+        "Proteus / KiCad"
       ]
     },
     {
       "id": "sk-robo",
-      "category": "Robotics & Drones",
+      "category": " 3D Printing & CAD Modelling",
       "items": [
-        "Otto Robot",
-        "Autonomous Robotics",
-        "Drone Operation"
+        "Autodesk Fusion 360 & Tinkercad",
+        "UltiMaker Cura & Bambu Studio",
+        "Bambu Lab A1 Mini",
+        "Creality Ender-3 S1 Pro & V1",
+        "Troubleshooting"
       ]
     },
     {
       "id": "sk-3d",
-      "category": "3D Design & Slicing",
+      "category": "Corporate Social Responsibility",
       "items": [
-        "Tinkercad",
-        "Autodesk",
-        "Ultimaker Cura",
-        "Printer Troubleshooting"
-      ]
-    },
-    {
-      "id": "sk-printers",
-      "category": "3D Printers",
-      "items": [
-        "Creality Ender-3 S1 Pro",
-        "Creality Ender-3 V1"
-      ]
-    },
-    {
-      "id": "sk-ai",
-      "category": "AI & Productivity",
-      "items": [
-        "ChatGPT",
-        "Claude",
-        "Gemini"
-      ]
-    },
-    {
-      "id": "sk-docs",
-      "category": "Documentation",
-      "items": [
-        "MS Excel",
-        "Google Docs",
-        "Google Sheets"
+        "CSR Program Implementation",
+        "ATL & STEM Lab Management",
+        "Stakeholder & Client Coordination",
+        "Curriculum Delivery",
+        "Impact Tracking & Reporting"
       ]
     }
   ],
