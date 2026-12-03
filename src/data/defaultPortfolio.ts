@@ -214,7 +214,7 @@ export const DEFAULT_PORTFOLIO: PortfolioData = {
       "role": "Senior Officer",
       "organization": "Learning Links Foundation",
       "location": "Delhi NCR",
-      "period": "Sept 2025 – Present",
+      "period": "Sept 2026 – Present",
       "highlights": [
         "Overseeing and managing Atal Tinkering Labs in Delhi NCR schools under CSR initiatives.",
         "Training school students for STEM challenges, innovation activities, competitions, and Olympiads.",
@@ -421,7 +421,7 @@ export const DEFAULT_PORTFOLIO: PortfolioData = {
   "events": [
     {
       "id": "ev-gds",
-      "title": "Google Developer Summit",
+      "title": "Google Developer Summit, Bhopal",
       "date": "August 2025",
       "description": "Explored developer tooling, cloud architecture, and AI workflows."
     },
