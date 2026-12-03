@@ -112,282 +112,367 @@ export interface PortfolioData {
 }
 
 export const DEFAULT_UI_TEXT: UiTextConfig = {
-  navProjects: 'Projects',
-  navExperience: 'Experience',
-  navSkills: 'Skills',
-  navEducation: 'Education',
-  navActivities: 'Activities',
-  heroPrimaryCta: 'Inspect Hardware Builds',
-  projectsKicker: '01. Experimental Design Bureau',
-  projectsHeading: 'Hardware, Telemetry & Network Systems',
-  projectsAllLabel: 'All Systems',
-  projectsDetailsLabel: 'Telemetry',
-  projectsTechHeading: 'Hardware & Systems Stack',
-  experienceKicker: '02. Mission Log & Operations',
-  experienceHeading: 'STEM Leadership & Lab Operations',
-  skillsKicker: '03. Instrumentation & Tooling',
-  skillsHeading: 'Embedded, Robotics & Fabrication Stack',
-  educationKicker: '04. Academic Dossier',
-  educationHeading: 'Engineering & Foundational Studies',
-  activitiesKicker: '05. Field Dispatches & Competitions',
-  activitiesHeading: 'Hackathons, Summits & Field Notes',
-  hackathonsSubheading: 'Hackathons',
-  eventsSubheading: 'Events & Workshops',
-  extracurricularsSubheading: 'Extracurricular Leadership',
-  languagesLabel: 'Languages',
-  hobbiesLabel: 'Hobbies & Interests',
-  contactHeading: 'Establish Communication',
-  contactDescription:
-    'Open to embedded systems engineering collaborations, ATL/STEM lab consulting, and aerospace-inspired hardware prototyping.'
+  "navProjects": "Projects",
+  "navExperience": "Experience",
+  "navSkills": "Skills",
+  "navEducation": "Education",
+  "navActivities": "Activities",
+  "heroPrimaryCta": "Inspect Hardware Builds",
+  "projectsKicker": "01. Experimental Design Bureau",
+  "projectsHeading": "Hardware, Telemetry & Network Systems",
+  "projectsAllLabel": "All Systems",
+  "projectsDetailsLabel": "Telemetry",
+  "projectsTechHeading": "Hardware & Systems Stack",
+  "experienceKicker": "02. Mission Log & Operations",
+  "experienceHeading": "STEM Leadership & Lab Operations",
+  "skillsKicker": "03. Instrumentation & Tooling",
+  "skillsHeading": "Embedded, Robotics & Fabrication Stack",
+  "educationKicker": "04. Academic Dossier",
+  "educationHeading": "Engineering & Foundational Studies",
+  "activitiesKicker": "05. Field Dispatches & Competitions",
+  "activitiesHeading": "Hackathons, Summits & Field Notes",
+  "hackathonsSubheading": "Hackathons",
+  "eventsSubheading": "Events & Workshops",
+  "extracurricularsSubheading": "Extracurricular Leadership",
+  "languagesLabel": "Languages",
+  "hobbiesLabel": "Hobbies & Interests",
+  "contactHeading": "Establish Communication",
+  "contactDescription": "Open to embedded systems engineering collaborations, ATL/STEM lab consulting, and aerospace-inspired hardware prototyping."
 };
 
 export const DEFAULT_PORTFOLIO: PortfolioData = {
-  profile: {
-    name: 'Kapil Lakhera',
-    roleKicker: 'Electronics & Communication Engineer · New Delhi, India · Space-Grade STEM & Embedded Systems',
-    headline: 'Precision Embedded Systems & Aerospace-Era STEM Engineering.',
-    summary:
-      'Electronics and Communication Engineering graduate inspired by classic Soviet space-race instrumentation and rugged field hardware. Currently serving as Senior Officer at Learning Links Foundation, overseeing Atal Tinkering Labs across Delhi NCR schools.',
-    location: 'New Delhi, India',
-    phone: '+91 9575253691',
-    email: 'lakherakapil27@gmail.com',
-    linkedinUrl: 'https://www.linkedin.com/in/lakherakapil08/',
-    linkedinLabel: 'linkedin.com/in/lakherakapil08/',
-    heroImageUrl: '/src/assets/images/hero_ussr_space_bench_1795768743420.jpg',
-    heroImageCaption: 'Aerospace-inspired electronics bench — analog telemetry dials, Lunokhod rover, oscilloscope, and ESP32'
+  "profile": {
+    "name": "Kapil Lakhera",
+    "roleKicker": "Electronics & Communication Engineer · New Delhi, India · Space-Grade STEM & Embedded Systems",
+    "headline": "Precision Embedded Systems & Aerospace-Era STEM Engineering.",
+    "summary": "Electronics and Communication Engineering graduate inspired by classic Soviet space-race instrumentation and rugged field hardware. Currently serving as Senior Officer at Learning Links Foundation, overseeing Atal Tinkering Labs across Delhi NCR schools.",
+    "location": "New Delhi, India",
+    "phone": "+91 9575253691",
+    "email": "lakherakapil27@gmail.com",
+    "linkedinUrl": "https://www.linkedin.com/in/lakherakapil08/",
+    "linkedinLabel": "linkedin.com/in/lakherakapil08/",
+    "heroImageUrl": "/src/assets/images/hero_ussr_space_bench_1795768743420.jpg",
+    "heroImageCaption": "Aerospace-inspired electronics bench — analog telemetry dials, Lunokhod rover, oscilloscope, and ESP32"
   },
-  uiText: structuredClone(DEFAULT_UI_TEXT),
-  metrics: [
+  "uiText": {
+    "navProjects": "Projects",
+    "navExperience": "Experience",
+    "navSkills": "Skills",
+    "navEducation": "Education",
+    "navActivities": "Activities",
+    "heroPrimaryCta": "Inspect Hardware Builds",
+    "projectsKicker": "01. Experimental Design Bureau",
+    "projectsHeading": "Hardware, Telemetry & Network Systems",
+    "projectsAllLabel": "All Systems",
+    "projectsDetailsLabel": "Telemetry",
+    "projectsTechHeading": "Hardware & Systems Stack",
+    "experienceKicker": "02. Mission Log & Operations",
+    "experienceHeading": "STEM Leadership & Lab Operations",
+    "skillsKicker": "03. Instrumentation & Tooling",
+    "skillsHeading": "Embedded, Robotics & Fabrication Stack",
+    "educationKicker": "04. Academic Dossier",
+    "educationHeading": "Engineering & Foundational Studies",
+    "activitiesKicker": "05. Field Dispatches & Competitions",
+    "activitiesHeading": "Hackathons, Summits & Field Notes",
+    "hackathonsSubheading": "Hackathons",
+    "eventsSubheading": "Events & Workshops",
+    "extracurricularsSubheading": "Extracurricular Leadership",
+    "languagesLabel": "Languages",
+    "hobbiesLabel": "Hobbies & Interests",
+    "contactHeading": "Establish Communication",
+    "contactDescription": "Open to embedded systems engineering collaborations, ATL/STEM lab consulting, and aerospace-inspired hardware prototyping."
+  },
+  "metrics": [
     {
-      id: 'm1',
-      value: '12+',
-      label: 'Tinkering Labs Delivered',
-      context: 'Government & CSR schools across MP, Odisha & Delhi NCR'
+      "id": "m1",
+      "value": "12+",
+      "label": "Tinkering Labs Delivered",
+      "context": "Government & CSR schools across MP, Odisha & Delhi NCR"
     },
     {
-      id: 'm2',
-      value: '150+',
-      label: 'Students Trained',
-      context: 'Arduino, robotics, drones, 3D printing & electronics'
+      "id": "m2",
+      "value": "150+",
+      "label": "Students Trained",
+      "context": "Arduino, robotics, drones, 3D printing & electronics"
     },
     {
-      id: 'm3',
-      value: '25+',
-      label: 'Teachers Enabled',
-      context: 'Integrating experiential STEM tools into classrooms'
+      "id": "m3",
+      "value": "25+",
+      "label": "Teachers Enabled",
+      "context": "Integrating experiential STEM tools into classrooms"
     },
     {
-      id: 'm4',
-      value: '20+',
-      label: 'STEM Prototypes Mentored',
-      context: 'Sensors, embedded controllers & real-world builds'
+      "id": "m4",
+      "value": "20+",
+      "label": "STEM Prototypes Mentored",
+      "context": "Sensors, embedded controllers & real-world builds"
     }
   ],
-  experience: [
+  "experience": [
     {
-      id: 'exp-llf',
-      role: 'Senior Officer',
-      organization: 'Learning Links Foundation',
-      location: 'Delhi NCR',
-      period: 'Sept 2025 – Present',
-      highlights: [
-        'Overseeing and managing Atal Tinkering Labs in Delhi NCR schools under CSR initiatives.',
-        'Training school students for STEM challenges, innovation activities, competitions, and Olympiads.',
-        'Managing and maintaining ATL lab resources, electronics inventories, and 3D printing equipment.',
-        'Enabling teachers to integrate STEM tools and experiential learning into regular coursework.',
-        'Mentoring students to identify real-world community challenges and build practical hardware solutions.'
+      "id": "exp-llf",
+      "role": "Senior Officer",
+      "organization": "Learning Links Foundation",
+      "location": "Delhi NCR",
+      "period": "Sept 2025 – Present",
+      "highlights": [
+        "Overseeing and managing Atal Tinkering Labs in Delhi NCR schools under CSR initiatives.",
+        "Training school students for STEM challenges, innovation activities, competitions, and Olympiads.",
+        "Managing and maintaining ATL lab resources, electronics inventories, and 3D printing equipment.",
+        "Enabling teachers to integrate STEM tools and experiential learning into regular coursework.",
+        "Mentoring students to identify real-world community challenges and build practical hardware solutions."
       ]
     },
     {
-      id: 'exp-stem',
-      role: 'Tinker Program Associate',
-      organization: 'STEM Learning Pvt Ltd',
-      location: 'Madhya Pradesh & Odisha',
-      period: 'Dec 2025 – Aug 2026',
-      highlights: [
-        'Delivered structured STEM education across 12+ Government school Tinkering Labs in Madhya Pradesh and Odisha under CSR initiatives.',
-        'Trained 150+ students and 25+ teachers in Arduino, robotics, drones, 3D printing, Scratch, PictoBlox, MIT App Inventor, and electronics.',
-        'Mentored students in building 20+ functional STEM projects using Arduino, sensors, robotics kits, and embedded systems.',
-        'Designed exploratory STEM activities and project ideas to strengthen practical engineering intuition.',
-        'Delivered extracurricular sessions in 6+ schools covering Financial Literacy, Money Management, Arduino, ESP32, and electronics fundamentals.'
+      "id": "exp-stem",
+      "role": "Tinker Program Associate",
+      "organization": "STEM Learning Pvt Ltd",
+      "location": "Madhya Pradesh & Odisha",
+      "period": "Dec 2025 – Aug 2026",
+      "highlights": [
+        "Delivered structured STEM education across 12+ Government school Tinkering Labs in Madhya Pradesh and Odisha under CSR initiatives.",
+        "Trained 150+ students and 25+ teachers in Arduino, robotics, drones, 3D printing, Scratch, PictoBlox, MIT App Inventor, and electronics.",
+        "Mentored students in building 20+ functional STEM projects using Arduino, sensors, robotics kits, and embedded systems.",
+        "Designed exploratory STEM activities and project ideas to strengthen practical engineering intuition.",
+        "Delivered extracurricular sessions in 6+ schools covering Financial Literacy, Money Management, Arduino, ESP32, and electronics fundamentals."
       ]
     }
   ],
-  projects: [
+  "projects": [
     {
-      id: 'proj-locallink',
-      title: 'LocalLink — Local Network Communication Platform',
-      date: 'Aug 2026',
-      category: 'Full-Stack',
-      summary:
-        'Client-server organizational messaging platform operating over a Wi-Fi Local Area Network with zero dependency on public internet.',
-      details:
-        'Engineered a resilient client-server communication platform enabling real-time organizational messaging over a Wi-Fi-based Local Area Network without relying on public internet connectivity. Implemented employee authentication, WebSocket-based global chat, persistent SQLite message history, live online/offline presence, automatic reconnection handling, and multi-device communication.',
-      technologies: ['React', 'Vite', 'Python', 'FastAPI', 'WebSockets', 'SQLite', 'SQLAlchemy', 'REST APIs'],
-      imageUrl: '/src/assets/images/project_locallink_network_1795586802039.jpg',
-      featured: true
+      "id": "proj-locallink",
+      "title": "LocalLink — Local Network Communication Platform",
+      "date": "Aug 2026",
+      "category": "Full-Stack",
+      "summary": "Client-server organizational messaging platform operating over a Wi-Fi Local Area Network with zero dependency on public internet.",
+      "details": "Engineered a resilient client-server communication platform enabling real-time organizational messaging over a Wi-Fi-based Local Area Network without relying on public internet connectivity. Implemented employee authentication, WebSocket-based global chat, persistent SQLite message history, live online/offline presence, automatic reconnection handling, and multi-device communication.",
+      "technologies": [
+        "React",
+        "Vite",
+        "Python",
+        "FastAPI",
+        "WebSockets",
+        "SQLite",
+        "SQLAlchemy",
+        "REST APIs"
+      ],
+      "imageUrl": "/src/assets/images/project_locallink_network_1795586802039.jpg",
+      "featured": true
     },
     {
-      id: 'proj-cartographer',
-      title: 'Autonomous Cartographer Robot (ESP32 + ToF LiDAR)',
-      date: 'Mar 2026',
-      category: 'Embedded & IoT',
-      summary:
-        'ESP32-driven autonomous mapping rover performing real-time spatial sweeps using a servo-mounted Time-of-Flight LiDAR sensor.',
-      details:
-        'Designed and assembled an ESP32-based mobile robot executing real-time environmental mapping via a Time-of-Flight optical LiDAR sensor mounted on a scanning servo turret. Integrated closed-loop DC motor control, regulated dual-rail power delivery, and live 2D spatial visualization of obstacle contours.',
-      technologies: ['ESP32', 'ToF LiDAR', 'Servo Motor', 'DC Motors', 'Power Regulation'],
-      imageUrl: '/src/assets/images/project_cartographer_rover_1795586801812.jpg',
-      featured: true
+      "id": "proj-cartographer",
+      "title": "Autonomous Cartographer Robot (ESP32 + ToF LiDAR)",
+      "date": "Mar 2026",
+      "category": "Embedded & IoT",
+      "summary": "ESP32-driven autonomous mapping rover performing real-time spatial sweeps using a servo-mounted Time-of-Flight LiDAR sensor.",
+      "details": "Designed and assembled an ESP32-based mobile robot executing real-time environmental mapping via a Time-of-Flight optical LiDAR sensor mounted on a scanning servo turret. Integrated closed-loop DC motor control, regulated dual-rail power delivery, and live 2D spatial visualization of obstacle contours.",
+      "technologies": [
+        "ESP32",
+        "ToF LiDAR",
+        "Servo Motor",
+        "DC Motors",
+        "Power Regulation"
+      ],
+      "imageUrl": "/src/assets/images/project_cartographer_rover_1795586801812.jpg",
+      "featured": true
     },
     {
-      id: 'proj-weather',
-      title: 'IoT Based Weather Monitoring System',
-      date: 'May 2026',
-      category: 'Embedded & IoT',
-      summary:
-        'Connected environmental telemetry station streaming temperature, humidity, and barometric pressure to local LCD and Adafruit IO.',
-      details:
-        'Built an ESP32-powered telemetry unit combining DHT22 thermal/humidity sensing with a BMP280 barometric pressure sensor. Engineered dual-output telemetry displaying live calibrated readings on an onboard LCD module while publishing continuous cloud feeds to an Adafruit IO dashboard.',
-      technologies: ['ESP32', 'DHT22', 'BMP280', 'LCD', 'Adafruit IO'],
-      imageUrl: '/src/assets/images/project_weather_iot_1795586800453.jpg',
-      featured: false
+      "id": "proj-weather",
+      "title": "IoT Based Weather Monitoring System",
+      "date": "May 2026",
+      "category": "Embedded & IoT",
+      "summary": "Connected environmental telemetry station streaming temperature, humidity, and barometric pressure to local LCD and Adafruit IO.",
+      "details": "Built an ESP32-powered telemetry unit combining DHT22 thermal/humidity sensing with a BMP280 barometric pressure sensor. Engineered dual-output telemetry displaying live calibrated readings on an onboard LCD module while publishing continuous cloud feeds to an Adafruit IO dashboard.",
+      "technologies": [
+        "ESP32",
+        "DHT22",
+        "BMP280",
+        "LCD",
+        "Adafruit IO"
+      ],
+      "imageUrl": "/src/assets/images/project_weather_iot_1795586800453.jpg",
+      "featured": false
     },
     {
-      id: 'proj-lifi',
-      title: 'Li-Fi Data Communication using Laser',
-      date: 'Nov 2025',
-      category: 'Optical & Comms',
-      summary:
-        'Optical wireless link transmitting binary data across a 10-meter path using an Arduino Uno laser transmitter and LM358 receiver.',
-      details:
-        'Developed a laser-based Light Fidelity (Li-Fi) optical communication system using an Arduino UNO to modulate binary data over a 10-meter line-of-sight beam. Engineered the analog receiver front-end with a photodiode and LM358 operational amplifier stage for crisp signal thresholding and reliable bit recovery.',
-      technologies: ['Arduino UNO', 'Laser Module', 'Photodiode', 'LM358'],
-      imageUrl: '/src/assets/images/project_lifi_laser_1795586801663.jpg',
-      featured: false
+      "id": "proj-lifi",
+      "title": "Li-Fi Data Communication using Laser",
+      "date": "Nov 2025",
+      "category": "Optical & Comms",
+      "summary": "Optical wireless link transmitting binary data across a 10-meter path using an Arduino Uno laser transmitter and LM358 receiver.",
+      "details": "Developed a laser-based Light Fidelity (Li-Fi) optical communication system using an Arduino UNO to modulate binary data over a 10-meter line-of-sight beam. Engineered the analog receiver front-end with a photodiode and LM358 operational amplifier stage for crisp signal thresholding and reliable bit recovery.",
+      "technologies": [
+        "Arduino UNO",
+        "Laser Module",
+        "Photodiode",
+        "LM358"
+      ],
+      "imageUrl": "/src/assets/images/project_lifi_laser_1795586801663.jpg",
+      "featured": false
     }
   ],
-  skills: [
+  "skills": [
     {
-      id: 'sk-embedded',
-      category: 'Embedded Systems',
-      items: ['Arduino Uno', 'Arduino Nano', 'ESP32', 'ESP32-C3', 'Raspberry Pi 5']
+      "id": "sk-embedded",
+      "category": "Embedded Systems & Protocols",
+      "items": [
+        "Circuit Design & Prototyping",
+        "Communication Protocols (UART / I2C / SPI)",
+        "IoT Systems & Architecture",
+        "Embedded Logic & System Integration"
+      ]
     },
     {
-      id: 'sk-prog',
-      category: 'Programming',
-      items: ['Arduino IDE', 'Scratch', 'MIT App Inventor', 'Python (Basics)']
+      "id": "sk-prog",
+      "category": "Programming",
+      "items": [
+        "Arduino IDE",
+        "Scratch",
+        "MIT App Inventor",
+        "Python (Basics)"
+      ]
     },
     {
-      id: 'sk-elec',
-      category: 'Electronics',
-      items: ['Circuit Design', 'Sensors', 'IoT Systems', 'Embedded Programming']
+      "id": "sk-elec",
+      "category": "Electronics",
+      "items": [
+        "Circuit Design",
+        "Sensors",
+        "IoT Systems",
+        "Embedded Programming"
+      ]
     },
     {
-      id: 'sk-robo',
-      category: 'Robotics & Drones',
-      items: ['Otto Robot', 'Autonomous Robotics', 'Drone Operation']
+      "id": "sk-robo",
+      "category": "Robotics & Drones",
+      "items": [
+        "Otto Robot",
+        "Autonomous Robotics",
+        "Drone Operation"
+      ]
     },
     {
-      id: 'sk-3d',
-      category: '3D Design & Slicing',
-      items: ['Tinkercad', 'Autodesk', 'Ultimaker Cura', 'Printer Troubleshooting']
+      "id": "sk-3d",
+      "category": "3D Design & Slicing",
+      "items": [
+        "Tinkercad",
+        "Autodesk",
+        "Ultimaker Cura",
+        "Printer Troubleshooting"
+      ]
     },
     {
-      id: 'sk-printers',
-      category: '3D Printers',
-      items: ['Creality Ender-3 S1 Pro', 'Creality Ender-3 V1']
+      "id": "sk-printers",
+      "category": "3D Printers",
+      "items": [
+        "Creality Ender-3 S1 Pro",
+        "Creality Ender-3 V1"
+      ]
     },
     {
-      id: 'sk-ai',
-      category: 'AI & Productivity',
-      items: ['ChatGPT', 'Claude', 'Gemini']
+      "id": "sk-ai",
+      "category": "AI & Productivity",
+      "items": [
+        "ChatGPT",
+        "Claude",
+        "Gemini"
+      ]
     },
     {
-      id: 'sk-docs',
-      category: 'Documentation',
-      items: ['MS Excel', 'Google Docs', 'Google Sheets']
+      "id": "sk-docs",
+      "category": "Documentation",
+      "items": [
+        "MS Excel",
+        "Google Docs",
+        "Google Sheets"
+      ]
     }
   ],
-  education: [
+  "education": [
     {
-      id: 'edu-btech',
-      degree: 'B.Tech in Electronics and Communication Engineering',
-      institution: 'Baderia Global Institute of Engineering and Management',
-      location: 'Jabalpur, M.P.',
-      period: '2022 – June 2026',
-      score: 'CGPA: 7.57'
+      "id": "edu-btech",
+      "degree": "B.Tech in Electronics and Communication Engineering",
+      "institution": "Baderia Global Institute of Engineering and Management",
+      "location": "Jabalpur, M.P.",
+      "period": "2022 – June 2026",
+      "score": "CGPA: 7.57"
     },
     {
-      id: 'edu-12',
-      degree: 'Higher Secondary Education (12th · CBSE)',
-      institution: 'St. Augustine Sr. Sec. School, Sagra',
-      location: 'Jabalpur, M.P.',
-      period: '2022',
-      score: 'Maths-Science · 69.7%'
+      "id": "edu-12",
+      "degree": "Higher Secondary Education (12th · CBSE)",
+      "institution": "St. Augustine Sr. Sec. School, Sagra",
+      "location": "Jabalpur, M.P.",
+      "period": "2022",
+      "score": "Maths-Science · 69.7%"
     },
     {
-      id: 'edu-10',
-      degree: 'Senior Secondary Education (10th · CBSE)',
-      institution: 'St. Augustine Sr. Sec. School, Sagra',
-      location: 'Jabalpur, M.P.',
-      period: '2020',
-      score: 'Maths-Science · 85.6%'
+      "id": "edu-10",
+      "degree": "Senior Secondary Education (10th · CBSE)",
+      "institution": "St. Augustine Sr. Sec. School, Sagra",
+      "location": "Jabalpur, M.P.",
+      "period": "2020",
+      "score": "Maths-Science · 85.6%"
     }
   ],
-  hackathons: [
+  "hackathons": [
     {
-      id: 'hack-sih23',
-      title: 'Smart India Hackathon',
-      year: '2023',
-      description: 'Selected at internal institute level for hardware prototype solution.'
+      "id": "hack-sih23",
+      "title": "Smart India Hackathon",
+      "year": "2023",
+      "description": "Selected at internal institute level for hardware prototype solution."
     },
     {
-      id: 'hack-iiitdm',
-      title: 'IIITDM Jabalpur Hackathon',
-      year: 'March 2025',
-      description: 'Engineered an embedded circuit design solution under timed evaluation.'
+      "id": "hack-iiitdm",
+      "title": "IIITDM Jabalpur Hackathon",
+      "year": "March 2025",
+      "description": "Engineered an embedded circuit design solution under timed evaluation."
     },
     {
-      id: 'hack-kgp',
-      title: 'IIT Kharagpur CaseForge Hackathon',
-      year: 'Sept 2025',
-      description: 'Implemented a microcontroller-based hardware solution for real-world deployment.'
+      "id": "hack-kgp",
+      "title": "IIT Kharagpur CaseForge Hackathon",
+      "year": "Sept 2025",
+      "description": "Implemented a microcontroller-based hardware solution for real-world deployment."
     },
     {
-      id: 'hack-sih25',
-      title: 'Smart India Hackathon',
-      year: '2025',
-      description: 'Participated in national hardware innovation problem statement.'
+      "id": "hack-sih25",
+      "title": "Smart India Hackathon",
+      "year": "2025",
+      "description": "Participated in national hardware innovation problem statement."
     }
   ],
-  events: [
+  "events": [
     {
-      id: 'ev-gds',
-      title: 'Google Developer Summit',
-      date: 'August 2025',
-      description: 'Explored developer tooling, cloud architecture, and AI workflows.'
+      "id": "ev-gds",
+      "title": "Google Developer Summit",
+      "date": "August 2025",
+      "description": "Explored developer tooling, cloud architecture, and AI workflows."
     },
     {
-      id: 'ev-ges',
-      title: 'IIT Kharagpur Global Entrepreneurship Summit (GES)',
-      date: 'February 2025',
-      description: 'Engaged with hardware founders, deep-tech builders, and startup mentors.'
+      "id": "ev-ges",
+      "title": "IIT Kharagpur Global Entrepreneurship Summit (GES)",
+      "date": "February 2025",
+      "description": "Engaged with hardware founders, deep-tech builders, and startup mentors."
     },
     {
-      id: 'ev-semi',
-      title: "India's Semiconductor Ecosystem Workshop",
-      date: '2024',
-      description: 'Studied chip fabrication pipelines, supply chain challenges, and national policy.'
+      "id": "ev-semi",
+      "title": "India's Semiconductor Ecosystem Workshop",
+      "date": "2024",
+      "description": "Studied chip fabrication pipelines, supply chain challenges, and national policy."
     }
   ],
-  extracurriculars: [
-    'Led marketing campaigns for the college coding community as Marketing Head.',
-    'Conducted Summercamp sessions on Finance, Money Management, and Financial Literacy.',
-    'Coordinated and operated a game stall during the college annual fest from setup through live operations.'
+  "extracurriculars": [
+    "Led marketing campaigns for the college coding community as Marketing Head.",
+    "Conducted Summercamp sessions on Finance, Money Management, and Financial Literacy.",
+    "Coordinated and operated a game stall during the college annual fest from setup through live operations."
   ],
-  languages: ['Hindi', 'English'],
-  hobbies: ['Solo travelling and visiting new places', 'Recording journeys', 'Exploring historic places']
+  "languages": [
+    "Hindi",
+    "English"
+  ],
+  "hobbies": [
+    "Solo travelling and visiting new places",
+    "Recording journeys",
+    "Exploring historic places"
+  ]
 };
 
 export function sanitizeUrl(url: string, fallback = ''): string {
