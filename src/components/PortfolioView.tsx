@@ -10,13 +10,119 @@ interface PortfolioViewProps {
 
 type ProjectFilter = 'All' | 'Embedded & IoT' | 'Full-Stack' | 'Optical & Comms';
 
-function TricolorOrbitalDivider() {
+function RfCarrierWaveDivider() {
   return (
-    <div className="w-full" aria-hidden="true">
-      <div className="h-[3px] bg-white border-t border-[#CBD5E1]" />
-      <div className="h-[3px] bg-[#0039A6]" />
-      <div className="h-[3px] bg-[#D52B1E]" />
+    <div className="w-full bg-[#F8F7F4] border-y border-[#0039A6]/25 overflow-hidden" aria-hidden="true">
+      <div className="h-[2px] bg-[#0039A6]" />
+      <svg
+        viewBox="0 0 1200 28"
+        preserveAspectRatio="none"
+        className="w-full h-7 block"
+      >
+        {/* Center baseline */}
+        <line x1="0" y1="14" x2="1200" y2="14" stroke="#0039A6" strokeOpacity="0.18" strokeWidth="1" strokeDasharray="4 4" />
+        {/* Primary Cobalt RF Carrier Sine Wave */}
+        <path
+          d="M0,14 C25,2 50,2 75,14 C100,26 125,26 150,14 C175,2 200,2 225,14 C250,26 275,26 300,14 C325,2 350,2 375,14 C400,26 425,26 450,14 C475,2 500,2 525,14 C550,26 575,26 600,14 C625,2 650,2 675,14 C700,26 725,26 750,14 C775,2 800,2 825,14 C850,26 875,26 900,14 C925,2 950,2 975,14 C1000,26 1025,26 1050,14 C1075,2 1100,2 1125,14 C1150,26 1175,26 1200,14"
+          fill="none"
+          stroke="#0039A6"
+          strokeWidth="1.5"
+        />
+        {/* Crimson Radar-Pulse / Harmonic Overlay */}
+        <path
+          d="M0,14 L210,14 L218,5 L224,23 L230,8 L236,19 L242,14 L585,14 L593,3 L599,25 L605,7 L611,20 L617,14 L960,14 L968,5 L974,23 L980,8 L986,19 L992,14 L1200,14"
+          fill="none"
+          stroke="#D52B1E"
+          strokeWidth="1.35"
+        />
+      </svg>
+      <div className="h-[2px] bg-[#D52B1E]" />
     </div>
+  );
+}
+
+function SputnikBlueprintWatermark() {
+  return (
+    <svg
+      viewBox="0 0 360 280"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      className="pointer-events-none select-none absolute -right-10 top-6 w-[320px] sm:w-[400px] h-auto opacity-[0.05] text-[#0039A6]"
+      aria-hidden="true"
+    >
+      <circle cx="195" cy="120" r="108" stroke="currentColor" strokeWidth="1" strokeDasharray="4 4" />
+      <circle cx="195" cy="120" r="78" stroke="currentColor" strokeWidth="1" />
+      <ellipse cx="195" cy="120" rx="145" ry="42" transform="rotate(-18 195 120)" stroke="#D52B1E" strokeWidth="1.2" />
+      <circle cx="195" cy="120" r="34" stroke="currentColor" strokeWidth="2" />
+      <line x1="161" y1="120" x2="229" y2="120" stroke="#D52B1E" strokeWidth="1.5" />
+      <line x1="195" y1="86" x2="195" y2="154" stroke="currentColor" strokeWidth="1" strokeDasharray="3 3" />
+      {/* 4 Swept Whip Antennas */}
+      <line x1="170" y1="98" x2="22" y2="28" stroke="currentColor" strokeWidth="2" />
+      <line x1="163" y1="115" x2="10" y2="96" stroke="currentColor" strokeWidth="2" />
+      <line x1="166" y1="138" x2="36" y2="214" stroke="#D52B1E" strokeWidth="2" />
+      <line x1="184" y1="152" x2="88" y2="256" stroke="currentColor" strokeWidth="2" />
+      <text x="16" y="264" fill="currentColor" fontSize="10" fontFamily="monospace" letterSpacing="2">
+        PS-1 // 57.7 CM // 83.6 KG
+      </text>
+    </svg>
+  );
+}
+
+function ParabolicAntennaWatermark() {
+  return (
+    <svg
+      viewBox="0 0 360 300"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      className="pointer-events-none select-none absolute -right-6 bottom-6 w-[300px] sm:w-[380px] h-auto opacity-[0.05] text-[#0039A6]"
+      aria-hidden="true"
+    >
+      {/* Concentric radar arcs */}
+      <path d="M210 60 A90 90 0 0 1 300 150" stroke="#D52B1E" strokeWidth="1.2" strokeDasharray="4 4" />
+      <path d="M225 32 A120 120 0 0 1 335 142" stroke="currentColor" strokeWidth="1" strokeDasharray="4 4" />
+      {/* Parabolic dish curve & truss ribs */}
+      <path d="M90 110 Q155 215 265 170" stroke="currentColor" strokeWidth="2.2" />
+      <line x1="90" y1="110" x2="265" y2="170" stroke="currentColor" strokeWidth="1" strokeDasharray="3 3" />
+      {/* Feed horn tripod */}
+      <line x1="90" y1="110" x2="215" y2="95" stroke="currentColor" strokeWidth="1.5" />
+      <line x1="265" y1="170" x2="215" y2="95" stroke="currentColor" strokeWidth="1.5" />
+      <line x1="176" y1="177" x2="215" y2="95" stroke="#D52B1E" strokeWidth="1.5" />
+      <circle cx="215" cy="95" r="7" stroke="#D52B1E" strokeWidth="1.8" />
+      {/* Azimuth pedestal base */}
+      <path d="M148 186 L128 262 L212 262 L192 183" stroke="currentColor" strokeWidth="1.8" />
+      <line x1="104" y1="262" x2="236" y2="262" stroke="currentColor" strokeWidth="2" />
+      <text x="96" y="284" fill="currentColor" fontSize="10" fontFamily="monospace" letterSpacing="2">
+        NIP-16 // PARABOLIC TELEMETRY ARRAY
+      </text>
+    </svg>
+  );
+}
+
+function RocketEquationWatermark() {
+  return (
+    <svg
+      viewBox="0 0 420 280"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      className="pointer-events-none select-none absolute -right-4 top-8 w-[340px] sm:w-[420px] h-auto opacity-[0.05] text-[#0039A6]"
+      aria-hidden="true"
+    >
+      {/* R-7 / Vostok stylized orthographic elevation */}
+      <path d="M310 26 L326 68 L326 218 L294 218 L294 68 Z" stroke="currentColor" strokeWidth="1.8" />
+      <path d="M294 128 L272 218 L294 218" stroke="currentColor" strokeWidth="1.5" />
+      <path d="M326 128 L348 218 L326 218" stroke="currentColor" strokeWidth="1.5" />
+      <line x1="310" y1="16" x2="310" y2="242" stroke="#D52B1E" strokeWidth="1" strokeDasharray="5 4" />
+      {/* Thrust vector nozzle marks */}
+      <path d="M280 218 L276 232 M302 218 L302 234 M318 218 L318 234 M340 218 L344 232" stroke="#D52B1E" strokeWidth="1.5" />
+      {/* Tsiolkovsky Rocket Equation Formula Schematic */}
+      <rect x="18" y="42" width="236" height="92" stroke="currentColor" strokeWidth="1.2" strokeDasharray="4 4" />
+      <text x="34" y="84" fill="currentColor" fontSize="24" fontFamily="monospace" fontWeight="700">
+        Δv = vₑ ln(m₀ / m_f)
+      </text>
+      <text x="34" y="114" fill="#D52B1E" fontSize="10" fontFamily="monospace" letterSpacing="1.8">
+        TSIOLKOVSKY // SPECIFIC IMPULSE
+      </text>
+    </svg>
   );
 }
 
@@ -104,8 +210,9 @@ export function PortfolioView({ data }: PortfolioViewProps) {
   return (
     <main className="w-full">
       {/* Hero Split — Archival Parchment + Blueprint Grid + Sputnik Motif */}
-      <section className="blueprint-grid">
-        <div className="max-w-[1200px] mx-auto px-6 pt-12 pb-12 lg:pt-16 lg:pb-16">
+      <section className="blueprint-grid relative overflow-hidden">
+        <SputnikBlueprintWatermark />
+        <div className="max-w-[1200px] mx-auto px-6 pt-12 pb-12 lg:pt-16 lg:pb-16 relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
             <div className="lg:col-span-7 flex flex-col justify-between">
               <div>
@@ -118,11 +225,24 @@ export function PortfolioView({ data }: PortfolioViewProps) {
                 </div>
 
                 <h1
-                  className="dossier-heading text-[#0039A6] leading-[1.08] mb-6"
+                  className="dossier-heading text-[#0039A6] leading-[1.08] mb-5"
                   style={{ fontSize: 'clamp(2rem, 3.6vw, 3.35rem)', textWrap: 'balance' }}
                 >
                   {data.profile.headline}
                 </h1>
+
+                {/* Tsiolkovsky Epigraph & OKB-1 Engineering Bureau Telemetry Strip */}
+                <div className="mb-6 rounded-[2px] border-[1.5px] border-[#0039A6] bg-white p-3.5 sm:px-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <blockquote className="text-xs sm:text-[13px] font-mono text-[#0D1B2A] leading-snug italic">
+                    “Earth is the cradle of humanity, but one cannot remain in the cradle forever.”
+                    <span className="not-italic font-semibold text-[#D52B1E] ml-1.5">— K. Tsiolkovsky</span>
+                  </blockquote>
+                  <span className="telemetry-stamp whitespace-nowrap shrink-0 self-start sm:self-center">
+                    <span className="signal-led inline-block w-1.5 h-1.5 rounded-full bg-[#D52B1E]" aria-hidden="true" />
+                    <span>OKB-1 // ECE ENGINEERING BUREAU</span>
+                  </span>
+                </div>
+
                 <p className="text-base sm:text-[17px] leading-[1.65] text-[#1E293B] max-w-[62ch] mb-8">
                   {data.profile.summary}
                 </p>
@@ -180,11 +300,12 @@ export function PortfolioView({ data }: PortfolioViewProps) {
         </div>
       </section>
 
-      <TricolorOrbitalDivider />
+      <RfCarrierWaveDivider />
 
       {/* 01. Projects Bento Grid */}
-      <section id="projects" className="bg-[#F8F7F4] blueprint-grid">
-        <div className="max-w-[1200px] mx-auto px-6 py-16 lg:py-20">
+      <section id="projects" className="bg-[#F8F7F4] blueprint-grid relative overflow-hidden">
+        <ParabolicAntennaWatermark />
+        <div className="max-w-[1200px] mx-auto px-6 py-16 lg:py-20 relative z-10">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
             <div>
               <p className="text-xs font-mono font-semibold uppercase tracking-widest text-[#D52B1E] mb-2">
@@ -262,10 +383,13 @@ export function PortfolioView({ data }: PortfolioViewProps) {
                   }`}
                 >
                   <div>
-                    <div className="mb-3">
+                    <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
                       <span className="telemetry-stamp tabular-nums">
                         <span className="text-[#D52B1E]" aria-hidden="true">◉</span>
                         <span>[{project.category} // {project.date}]</span>
+                      </span>
+                      <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-[#D52B1E]">
+                        GOST-ECE // VERIFIED
                       </span>
                     </div>
                     <h3 className="dossier-heading text-lg sm:text-xl text-[#0039A6] mb-3 group-hover:text-[#D52B1E] transition-colors">
@@ -292,11 +416,12 @@ export function PortfolioView({ data }: PortfolioViewProps) {
         </div>
       </section>
 
-      <TricolorOrbitalDivider />
+      <RfCarrierWaveDivider />
 
       {/* 02. Experience */}
-      <section id="experience" className="bg-white">
-        <div className="max-w-[1200px] mx-auto px-6 py-16 lg:py-20">
+      <section id="experience" className="bg-white relative overflow-hidden">
+        <RocketEquationWatermark />
+        <div className="max-w-[1200px] mx-auto px-6 py-16 lg:py-20 relative z-10">
           <div className="mb-12">
             <p className="text-xs font-mono font-semibold uppercase tracking-widest text-[#D52B1E] mb-2">
               {ui.experienceKicker}
@@ -313,9 +438,14 @@ export function PortfolioView({ data }: PortfolioViewProps) {
                 className="telemetry-card p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start"
               >
                 <div className="lg:col-span-4 space-y-2">
-                  <div className="telemetry-stamp tabular-nums">
-                    <span className="text-[#D52B1E]" aria-hidden="true">★</span>
-                    <span>[{String(index + 1).padStart(2, '0')} // {exp.period}]</span>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <div className="telemetry-stamp tabular-nums">
+                      <span className="text-[#D52B1E]" aria-hidden="true">★</span>
+                      <span>[{String(index + 1).padStart(2, '0')} // {exp.period}]</span>
+                    </div>
+                    <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-[#0039A6] border border-[#0039A6]/40 px-1.5 py-0.5 rounded-[2px]">
+                      {exp.period.toLowerCase().includes('present') ? 'NII-LAB // ACTIVE' : 'NII-FIELD // LOGGED'}
+                    </span>
                   </div>
                   <h3 className="dossier-heading text-xl text-[#0039A6] pt-1">{exp.role}</h3>
                   <div className="text-sm font-bold font-mono text-[#D52B1E]">{exp.organization}</div>
@@ -338,11 +468,22 @@ export function PortfolioView({ data }: PortfolioViewProps) {
         </div>
       </section>
 
-      <TricolorOrbitalDivider />
+      <RfCarrierWaveDivider />
 
       {/* 03. Skills Matrix */}
-      <section id="skills" className="bg-[#F8F7F4] blueprint-grid">
-        <div className="max-w-[1200px] mx-auto px-6 py-16 lg:py-20">
+      <section id="skills" className="bg-[#F8F7F4] blueprint-grid relative overflow-hidden">
+        <ParabolicAntennaWatermark />
+        <div className="max-w-[1200px] mx-auto px-6 py-16 lg:py-20 relative z-10">
+          {/* Constructivist Engineering Banner */}
+          <div className="mb-8 rounded-[2px] border-[1.5px] border-[#0039A6] bg-[#0039A6] text-white px-5 py-3 shadow-[4px_4px_0px_#D52B1E] flex flex-wrap items-center justify-between gap-3">
+            <span className="font-display text-sm sm:text-base tracking-[0.18em] uppercase">
+              PRECISION · TELEMETRY · CONTROL
+            </span>
+            <span className="font-mono text-[11px] uppercase tracking-widest text-[#F8F7F4]">
+              GOST-STD // INSTRUMENTATION DOSSIER
+            </span>
+          </div>
+
           <div className="mb-12">
             <p className="text-xs font-mono font-semibold uppercase tracking-widest text-[#D52B1E] mb-2">
               {ui.skillsKicker}
@@ -353,11 +494,16 @@ export function PortfolioView({ data }: PortfolioViewProps) {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {data.skills.map((group) => (
+            {data.skills.map((group, sIdx) => (
               <div key={group.id} className="telemetry-card p-5">
-                <h3 className="dossier-heading text-sm text-[#0039A6] pb-2.5 mb-3 border-b border-[#CBD5E1]">
-                  {group.category}
-                </h3>
+                <div className="flex items-center justify-between gap-2 pb-2.5 mb-3 border-b border-[#CBD5E1]">
+                  <h3 className="dossier-heading text-sm text-[#0039A6]">
+                    {group.category}
+                  </h3>
+                  <span className="font-mono text-[10px] font-bold text-[#D52B1E] tabular-nums">
+                    G-{String(sIdx + 1).padStart(2, '0')}
+                  </span>
+                </div>
                 <ul className="space-y-1.5">
                   {group.items.map((skill, idx) => (
                     <li key={idx} className="text-sm text-[#1E293B] leading-relaxed flex items-start gap-2">
@@ -374,11 +520,12 @@ export function PortfolioView({ data }: PortfolioViewProps) {
         </div>
       </section>
 
-      <TricolorOrbitalDivider />
+      <RfCarrierWaveDivider />
 
       {/* 04. Education */}
-      <section id="education" className="bg-white">
-        <div className="max-w-[1200px] mx-auto px-6 py-16 lg:py-20">
+      <section id="education" className="bg-white relative overflow-hidden">
+        <RocketEquationWatermark />
+        <div className="max-w-[1200px] mx-auto px-6 py-16 lg:py-20 relative z-10">
           <div className="mb-10">
             <p className="text-xs font-mono font-semibold uppercase tracking-widest text-[#D52B1E] mb-2">
               {ui.educationKicker}
@@ -395,9 +542,14 @@ export function PortfolioView({ data }: PortfolioViewProps) {
                 className="telemetry-card p-6 flex flex-col justify-between gap-4"
               >
                 <div>
-                  <div className="telemetry-stamp tabular-nums mb-3">
-                    <span className="text-[#D52B1E]" aria-hidden="true">◉</span>
-                    <span>[ORBIT // {edu.period}]</span>
+                  <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+                    <div className="telemetry-stamp tabular-nums">
+                      <span className="text-[#D52B1E]" aria-hidden="true">◉</span>
+                      <span>[ORBIT // {edu.period}]</span>
+                    </div>
+                    <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-[#0039A6]">
+                      GOST // CERTIFIED
+                    </span>
                   </div>
                   <h3 className="dossier-heading text-base sm:text-lg text-[#0039A6] leading-snug mb-2">
                     {edu.degree}
@@ -414,11 +566,12 @@ export function PortfolioView({ data }: PortfolioViewProps) {
         </div>
       </section>
 
-      <TricolorOrbitalDivider />
+      <RfCarrierWaveDivider />
 
       {/* 05. Hackathons, Events & Beyond */}
-      <section id="activities" className="bg-[#F8F7F4] blueprint-grid">
-        <div className="max-w-[1200px] mx-auto px-6 py-16 lg:py-20">
+      <section id="activities" className="bg-[#F8F7F4] blueprint-grid relative overflow-hidden">
+        <SputnikBlueprintWatermark />
+        <div className="max-w-[1200px] mx-auto px-6 py-16 lg:py-20 relative z-10">
           <div className="mb-12">
             <p className="text-xs font-mono font-semibold uppercase tracking-widest text-[#D52B1E] mb-2">
               {ui.activitiesKicker}
@@ -516,7 +669,7 @@ export function PortfolioView({ data }: PortfolioViewProps) {
 
       {/* Contact & Footer */}
       <footer id="contact" className="bg-[#0D1B2A] text-white">
-        <TricolorOrbitalDivider />
+        <RfCarrierWaveDivider />
 
         <div className="max-w-[1200px] mx-auto px-6 py-14 lg:py-16">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
@@ -574,14 +727,21 @@ export function PortfolioView({ data }: PortfolioViewProps) {
             </div>
           </div>
 
-          <div className="mt-12 pt-6 border-t border-[#1E293B] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 font-mono text-xs text-[#94A3B8]">
-            <span>{data.profile.name} · {data.profile.location}</span>
-            <a
-              href="#top"
-              className="text-white hover:text-[#D52B1E] font-semibold uppercase tracking-wider transition-colors"
-            >
-              Back to Top
-            </a>
+          <div className="mt-12 pt-6 border-t border-[#1E293B] space-y-3 font-mono text-xs text-[#94A3B8]">
+            <div className="text-[11px] sm:text-xs tracking-wider text-[#CBD5E1] tabular-nums flex flex-wrap items-center gap-2">
+              <span className="text-[#D52B1E] font-bold">★</span>
+              <span>RF BEACON: 20.005 / 40.002 MHz · INSPIRED BY OKB-1 &amp; SOVIET SPACE SCIENCE</span>
+              <span className="text-[#64748B]">· HONORING ALEXANDER POPOV &amp; SPUTNIK 1</span>
+            </div>
+            <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+              <span>{data.profile.name} · {data.profile.location}</span>
+              <a
+                href="#top"
+                className="text-white hover:text-[#D52B1E] font-semibold uppercase tracking-wider transition-colors"
+              >
+                Back to Top
+              </a>
+            </div>
           </div>
         </div>
       </footer>
@@ -616,7 +776,7 @@ export function PortfolioView({ data }: PortfolioViewProps) {
               </button>
             </div>
 
-            <TricolorOrbitalDivider />
+            <RfCarrierWaveDivider />
 
             <div className="p-6 sm:p-8 space-y-5">
               <div>
