@@ -143,7 +143,7 @@ export const DEFAULT_UI_TEXT: UiTextConfig = {
 export const DEFAULT_PORTFOLIO: PortfolioData = {
   "profile": {
     "name": "Kapil Lakhera",
-    "roleKicker": "Electronics & Communication Engineer · New Delhi, India · Space-Grade STEM & Embedded Systems",
+    "roleKicker": "Electronics & Communication Engineer · New Delhi, India · STEM & Embedded Systems",
     "headline": "Precision Embedded Systems & Aerospace-Era STEM Engineering.",
     "summary": "Electronics and Communication Engineering graduate inspired by classic Soviet space-race instrumentation and rugged field hardware. Currently serving as Senior Officer at Learning Links Foundation, overseeing Atal Tinkering Labs across Delhi NCR schools.",
     "location": "New Delhi, India",
