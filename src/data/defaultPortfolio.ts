@@ -80,6 +80,7 @@ export interface UiTextConfig {
   extracurricularsSubheading: string;
   languagesLabel: string;
   hobbiesLabel: string;
+  downloadResumeLabel: string;
   contactHeading: string;
   contactDescription: string;
 }
@@ -97,6 +98,8 @@ export interface PortfolioData {
     linkedinLabel: string;
     heroImageUrl: string;
     heroImageCaption: string;
+    resumeUrl: string;
+    resumeFileName: string;
   };
   uiText: UiTextConfig;
   metrics: HeroMetric[];
@@ -136,6 +139,7 @@ export const DEFAULT_UI_TEXT: UiTextConfig = {
   "extracurricularsSubheading": "Extracurricular Leadership",
   "languagesLabel": "Languages",
   "hobbiesLabel": "Hobbies & Interests",
+  "downloadResumeLabel": "Resume",
   "contactHeading": "Establish Communication",
   "contactDescription": "Open to embedded systems engineering collaborations, ATL/STEM lab consulting, and aerospace-inspired hardware prototyping."
 };
@@ -152,7 +156,9 @@ export const DEFAULT_PORTFOLIO: PortfolioData = {
     "linkedinUrl": "https://www.linkedin.com/in/lakherakapil08/",
     "linkedinLabel": "linkedin.com/in/lakherakapil08/",
     "heroImageUrl": "/src/assets/images/hero_ussr_space_bench_1795768743420.jpg",
-    "heroImageCaption": "Aerospace-inspired electronics bench — analog telemetry dials, Lunokhod rover, oscilloscope, and ESP32"
+    "heroImageCaption": "Aerospace-inspired electronics bench — analog telemetry dials, Lunokhod rover, oscilloscope, and ESP32",
+    "resumeUrl": "",
+    "resumeFileName": "Kapil_Lakhera_Resume.pdf"
   },
   "uiText": {
     "navProjects": "Projects",
@@ -179,6 +185,7 @@ export const DEFAULT_PORTFOLIO: PortfolioData = {
     "extracurricularsSubheading": "Extracurricular Leadership",
     "languagesLabel": "Languages",
     "hobbiesLabel": "Hobbies & Interests",
+    "downloadResumeLabel": "Resume",
     "contactHeading": "Establish Communication",
     "contactDescription": "Open to embedded systems engineering collaborations, ATL/STEM lab consulting, and aerospace-inspired hardware prototyping."
   },
@@ -523,6 +530,7 @@ export function sanitizePortfolio(input: unknown): PortfolioData {
     extracurricularsSubheading: asString(rawUiText.extracurricularsSubheading, DEFAULT_UI_TEXT.extracurricularsSubheading, 100),
     languagesLabel: asString(rawUiText.languagesLabel, DEFAULT_UI_TEXT.languagesLabel, 80),
     hobbiesLabel: asString(rawUiText.hobbiesLabel, DEFAULT_UI_TEXT.hobbiesLabel, 80),
+    downloadResumeLabel: asString(rawUiText.downloadResumeLabel, DEFAULT_UI_TEXT.downloadResumeLabel, 60),
     contactHeading: asString(rawUiText.contactHeading, DEFAULT_UI_TEXT.contactHeading, 120),
     contactDescription: asString(rawUiText.contactDescription, DEFAULT_UI_TEXT.contactDescription, 400)
   };
@@ -640,7 +648,12 @@ export function sanitizePortfolio(input: unknown): PortfolioData {
         asString(rawProfile.heroImageUrl, DEFAULT_PORTFOLIO.profile.heroImageUrl, 400),
         DEFAULT_PORTFOLIO.profile.heroImageUrl
       ),
-      heroImageCaption: asString(rawProfile.heroImageCaption, DEFAULT_PORTFOLIO.profile.heroImageCaption, 240)
+      heroImageCaption: asString(rawProfile.heroImageCaption, DEFAULT_PORTFOLIO.profile.heroImageCaption, 240),
+      resumeUrl: sanitizeUrl(
+        asString(rawProfile.resumeUrl, DEFAULT_PORTFOLIO.profile.resumeUrl, 400),
+        ''
+      ),
+      resumeFileName: asString(rawProfile.resumeFileName, DEFAULT_PORTFOLIO.profile.resumeFileName, 160)
     },
     uiText,
     metrics,

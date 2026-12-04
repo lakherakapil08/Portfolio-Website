@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Download, Lock, Plus, RotateCcw, Save, Trash2, Upload, X } from 'lucide-react';
+import { Download, FileText, Lock, Plus, RotateCcw, Save, Trash2, Upload, X } from 'lucide-react';
 import {
   DEFAULT_PORTFOLIO,
   sanitizePortfolio,
@@ -7,11 +7,18 @@ import {
   type UiTextConfig
 } from '../data/defaultPortfolio';
 
+interface PendingResumeFile {
+  fileName: string;
+  sizeKb: number;
+  contentBase64: string;
+  previewBlobUrl: string;
+}
+
 interface HiddenEditorModalProps {
   isOpen: boolean;
   data: PortfolioData;
   onClose: () => void;
-  onSaveData: (updated: PortfolioData) => void;
+  onSaveData: (updated: PortfolioData, newResumeBlobUrl?: string | null) => void;
 }
 
 type EditorTab =
@@ -61,6 +68,7 @@ const UI_TEXT_GROUPS: { title: string; fields: { key: keyof UiTextConfig; label:
       { key: 'extracurricularsSubheading', label: 'Extracurriculars Subheading' },
       { key: 'languagesLabel', label: 'Languages Label' },
       { key: 'hobbiesLabel', label: 'Hobbies Label' },
+      { key: 'downloadResumeLabel', label: 'Download Resume Button Label' },
       { key: 'contactHeading', label: 'Contact Section Heading' },
       { key: 'contactDescription', label: 'Contact Section Description', multiline: true }
     ]
@@ -77,6 +85,7 @@ export function HiddenEditorModal({
   const [activeTab, setActiveTab] = useState<EditorTab>('profile');
   const [draft, setDraft] = useState<PortfolioData>(() => structuredClone(data));
   const [rawJson, setRawJson] = useState('');
+  const [pendingResume, setPendingResume] = useState<PendingResumeFile | null>(null);
   const [statusMessage, setStatusMessage] = useState('');
   const [statusKind, setStatusKind] = useState<'info' | 'success' | 'error'>('info');
   const [saveBusy, setSaveBusy] = useState(false);
@@ -85,6 +94,7 @@ export function HiddenEditorModal({
     if (!isOpen) return;
     setDraft(structuredClone(data));
     setRawJson(JSON.stringify(data, null, 2));
+    setPendingResume(null);
     setStatusMessage('');
     setStatusKind('info');
   }, [isOpen, data]);
@@ -136,7 +146,15 @@ export function HiddenEditorModal({
         },
         body: JSON.stringify({
           password: adminPassword,
-          portfolioData: payloadToSave
+          portfolioData: payloadToSave,
+          ...(pendingResume
+            ? {
+                resumeFile: {
+                  fileName: pendingResume.fileName,
+                  contentBase64: pendingResume.contentBase64
+                }
+              }
+            : {})
         })
       });
 
@@ -173,7 +191,9 @@ export function HiddenEditorModal({
       const publishedData = body.portfolioData ? sanitizePortfolio(body.portfolioData) : payloadToSave;
       setDraft(structuredClone(publishedData));
       setRawJson(JSON.stringify(publishedData, null, 2));
-      onSaveData(publishedData);
+      const nextBlobPreview = pendingResume ? pendingResume.previewBlobUrl : undefined;
+      setPendingResume(null);
+      onSaveData(publishedData, nextBlobPreview);
       setStatusMessage(body.message || 'Saved to GitHub! Live site will update in ~30 seconds.');
       setStatusKind('success');
     } catch {
@@ -219,7 +239,75 @@ export function HiddenEditorModal({
     e.target.value = '';
   };
 
+  const handleResumeFileSelect = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    e.target.value = '';
+    if (!file) return;
+
+    if (!file.name.toLowerCase().endsWith('.pdf') && file.type !== 'application/pdf') {
+      setStatusMessage('Please select a PDF (.pdf) file for your resume.');
+      setStatusKind('error');
+      return;
+    }
+
+    const maxBytes = 3.5 * 1024 * 1024;
+    if (file.size === 0 || file.size > maxBytes) {
+      setStatusMessage('Resume PDF must be non-empty and smaller than 3.5 MB.');
+      setStatusKind('error');
+      return;
+    }
+
+    try {
+      const buffer = await file.arrayBuffer();
+      const bytes = new Uint8Array(buffer);
+      if (
+        bytes.length < 5 ||
+        String.fromCharCode(bytes[0], bytes[1], bytes[2], bytes[3], bytes[4]) !== '%PDF-'
+      ) {
+        setStatusMessage('Selected file is not a valid PDF document.');
+        setStatusKind('error');
+        return;
+      }
+
+      let binary = '';
+      const chunkSize = 0x8000;
+      for (let i = 0; i < bytes.length; i += chunkSize) {
+        binary += String.fromCharCode(...bytes.subarray(i, i + chunkSize));
+      }
+      const contentBase64 = btoa(binary);
+      const previewBlobUrl = URL.createObjectURL(new Blob([bytes], { type: 'application/pdf' }));
+
+      if (pendingResume?.previewBlobUrl) {
+        URL.revokeObjectURL(pendingResume.previewBlobUrl);
+      }
+
+      setPendingResume({
+        fileName: file.name,
+        sizeKb: Math.max(1, Math.round(file.size / 1024)),
+        contentBase64,
+        previewBlobUrl
+      });
+      setDraft((prev) => ({
+        ...prev,
+        profile: {
+          ...prev.profile,
+          resumeUrl: '/Kapil_Lakhera_Resume.pdf',
+          resumeFileName: file.name
+        }
+      }));
+      setStatusMessage(`Resume "${file.name}" staged. Enter Admin Password and click Save to GitHub to publish.`);
+      setStatusKind('info');
+    } catch {
+      setStatusMessage('Could not read selected PDF file.');
+      setStatusKind('error');
+    }
+  };
+
   const closeModal = () => {
+    if (pendingResume?.previewBlobUrl) {
+      URL.revokeObjectURL(pendingResume.previewBlobUrl);
+    }
+    setPendingResume(null);
     setAdminPassword('');
     setStatusMessage('');
     setStatusKind('info');
@@ -233,7 +321,7 @@ export function HiddenEditorModal({
       aria-modal="true"
       aria-label="Portfolio Workbench"
     >
-      <div className="bg-white rounded-2xl border border-[#D6DCE5] shadow-2xl w-full max-w-4xl max-h-[90vh] flex flex-col overflow-hidden">
+      <div className="bg-white text-[#0D1B2A] rounded-2xl border border-[#D6DCE5] shadow-2xl w-full max-w-4xl max-h-[90vh] flex flex-col overflow-hidden">
         {/* Modal Header */}
         <div className="px-6 py-4 border-b border-[#D6DCE5] flex items-center justify-between gap-4 bg-[#F6F7FA]">
           <div className="flex items-center gap-2.5">
@@ -342,6 +430,83 @@ export function HiddenEditorModal({
                     value={draft.profile.summary}
                     onChange={(v) => setDraft({ ...draft, profile: { ...draft.profile, summary: v } })}
                   />
+
+                  {/* Resume PDF Upload & Hosting */}
+                  <div className="p-4 rounded-xl border border-[#CBD5E1] bg-[#F8FAFC] space-y-3">
+                    <div className="flex flex-wrap items-center justify-between gap-3">
+                      <div className="flex items-center gap-2">
+                        <FileText className="w-4 h-4 text-[#0039A6]" />
+                        <h3 className="text-sm font-bold text-[#0D1B2A]">Resume PDF Upload</h3>
+                      </div>
+                      <div className="flex flex-wrap items-center gap-2">
+                        <label className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#0039A6] text-white text-xs font-medium hover:bg-[#002D85] cursor-pointer">
+                          <Upload className="w-3.5 h-3.5" />
+                          <span>Upload New Resume (PDF)</span>
+                          <input
+                            type="file"
+                            accept=".pdf,application/pdf"
+                            onChange={handleResumeFileSelect}
+                            className="hidden"
+                          />
+                        </label>
+                        {(pendingResume || draft.profile.resumeUrl) && (
+                          <button
+                            type="button"
+                            onClick={() => {
+                              if (pendingResume?.previewBlobUrl) {
+                                URL.revokeObjectURL(pendingResume.previewBlobUrl);
+                              }
+                              setPendingResume(null);
+                              setDraft({
+                                ...draft,
+                                profile: {
+                                  ...draft.profile,
+                                  resumeUrl: '',
+                                  resumeFileName: 'Kapil_Lakhera_Resume.pdf'
+                                }
+                              });
+                              setStatusMessage(
+                                'Cleared custom resume. Download Resume will auto-generate a PDF from your live profile.'
+                              );
+                              setStatusKind('info');
+                            }}
+                            className="px-3 py-1.5 rounded-lg border border-[#FCA5A5] text-xs font-medium text-[#D52B1E] hover:bg-[#FEF2F2] cursor-pointer"
+                          >
+                            Revert to Auto-PDF
+                          </button>
+                        )}
+                      </div>
+                    </div>
+
+                    <p className="text-xs text-[#475569]">
+                      {pendingResume ? (
+                        <>
+                          Staged new PDF: <strong className="text-[#0039A6]">{pendingResume.fileName}</strong> ({pendingResume.sizeKb} KB). Save to GitHub to publish globally.
+                        </>
+                      ) : draft.profile.resumeUrl ? (
+                        <>
+                          Serving custom resume: <strong className="text-[#0D1B2A]">{draft.profile.resumeFileName}</strong> ({draft.profile.resumeUrl}).
+                        </>
+                      ) : (
+                        'No custom PDF uploaded yet—visitors automatically download a crisp PDF generated directly from your live resume details.'
+                      )}
+                    </p>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                      <Field
+                        label="Resume URL (auto-set on upload, or paste link)"
+                        value={draft.profile.resumeUrl}
+                        onChange={(v) => setDraft({ ...draft, profile: { ...draft.profile, resumeUrl: v } })}
+                      />
+                      <Field
+                        label="Download File Name"
+                        value={draft.profile.resumeFileName}
+                        onChange={(v) =>
+                          setDraft({ ...draft, profile: { ...draft.profile, resumeFileName: v } })
+                        }
+                      />
+                    </div>
+                  </div>
 
                   <div className="pt-4 border-t border-[#E2E8F0] space-y-3">
                     <div className="flex items-center justify-between">

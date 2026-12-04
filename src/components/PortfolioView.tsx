@@ -12,20 +12,31 @@ type ProjectFilter = 'All' | 'Embedded & IoT' | 'Full-Stack' | 'Optical & Comms'
 
 function RfCarrierWaveDivider() {
   return (
-    <div className="w-full bg-[#F8F7F4] border-y border-[#0039A6]/25 overflow-hidden" aria-hidden="true">
-      <div className="h-[2px] bg-[#0039A6]" />
+    <div
+      className="w-full bg-[#F8F7F4] dark:bg-[#060C1C] border-y border-[#0039A6]/25 dark:border-[#3B82F6]/30 overflow-hidden transition-colors"
+      aria-hidden="true"
+    >
+      <div className="h-[2px] bg-[#0039A6] dark:bg-[#3B82F6]" />
       <svg
         viewBox="0 0 1200 28"
         preserveAspectRatio="none"
         className="w-full h-7 block"
       >
         {/* Center baseline */}
-        <line x1="0" y1="14" x2="1200" y2="14" stroke="#0039A6" strokeOpacity="0.18" strokeWidth="1" strokeDasharray="4 4" />
+        <line
+          x1="0"
+          y1="14"
+          x2="1200"
+          y2="14"
+          className="stroke-[#0039A6]/20 dark:stroke-[#60A5FA]/25"
+          strokeWidth="1"
+          strokeDasharray="4 4"
+        />
         {/* Primary Cobalt RF Carrier Sine Wave */}
         <path
           d="M0,14 C25,2 50,2 75,14 C100,26 125,26 150,14 C175,2 200,2 225,14 C250,26 275,26 300,14 C325,2 350,2 375,14 C400,26 425,26 450,14 C475,2 500,2 525,14 C550,26 575,26 600,14 C625,2 650,2 675,14 C700,26 725,26 750,14 C775,2 800,2 825,14 C850,26 875,26 900,14 C925,2 950,2 975,14 C1000,26 1025,26 1050,14 C1075,2 1100,2 1125,14 C1150,26 1175,26 1200,14"
           fill="none"
-          stroke="#0039A6"
+          className="stroke-[#0039A6] dark:stroke-[#60A5FA]"
           strokeWidth="1.5"
         />
         {/* Crimson Radar-Pulse / Harmonic Overlay */}
@@ -47,7 +58,7 @@ function SputnikBlueprintWatermark() {
       viewBox="0 0 360 280"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
-      className="pointer-events-none select-none absolute -right-10 top-6 w-[320px] sm:w-[400px] h-auto opacity-[0.05] text-[#0039A6]"
+      className="pointer-events-none select-none absolute -right-10 top-6 w-[320px] sm:w-[400px] h-auto opacity-[0.05] dark:opacity-[0.09] text-[#0039A6] dark:text-[#93C5FD]"
       aria-hidden="true"
     >
       <circle cx="195" cy="120" r="108" stroke="currentColor" strokeWidth="1" strokeDasharray="4 4" />
@@ -74,7 +85,7 @@ function ParabolicAntennaWatermark() {
       viewBox="0 0 360 300"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
-      className="pointer-events-none select-none absolute -right-6 bottom-6 w-[300px] sm:w-[380px] h-auto opacity-[0.05] text-[#0039A6]"
+      className="pointer-events-none select-none absolute -right-6 bottom-6 w-[300px] sm:w-[380px] h-auto opacity-[0.05] dark:opacity-[0.09] text-[#0039A6] dark:text-[#93C5FD]"
       aria-hidden="true"
     >
       {/* Concentric radar arcs */}
@@ -104,7 +115,7 @@ function RocketEquationWatermark() {
       viewBox="0 0 420 280"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
-      className="pointer-events-none select-none absolute -right-4 top-8 w-[340px] sm:w-[420px] h-auto opacity-[0.05] text-[#0039A6]"
+      className="pointer-events-none select-none absolute -right-4 top-8 w-[340px] sm:w-[420px] h-auto opacity-[0.05] dark:opacity-[0.09] text-[#0039A6] dark:text-[#93C5FD]"
       aria-hidden="true"
     >
       {/* R-7 / Vostok stylized orthographic elevation */}
@@ -142,7 +153,7 @@ function SputnikOrbitalMotif() {
         rx="96"
         ry="34"
         transform="rotate(-14 110 70)"
-        stroke="#0039A6"
+        className="stroke-[#0039A6] dark:stroke-[#60A5FA]"
         strokeWidth="1.5"
         strokeDasharray="5 4"
       />
@@ -158,16 +169,22 @@ function SputnikOrbitalMotif() {
       />
       {/* Orbital beacon markers */}
       <circle cx="24" cy="90" r="3.5" fill="#D52B1E" />
-      <circle cx="195" cy="48" r="3" fill="#0039A6" />
+      <circle cx="195" cy="48" r="3" className="fill-[#0039A6] dark:fill-[#60A5FA]" />
 
       {/* Four swept Sputnik-1 antennas */}
-      <line x1="100" y1="62" x2="36" y2="26" stroke="#0039A6" strokeWidth="1.75" strokeLinecap="round" />
-      <line x1="98" y1="74" x2="30" y2="56" stroke="#0039A6" strokeWidth="1.75" strokeLinecap="round" />
+      <line x1="100" y1="62" x2="36" y2="26" className="stroke-[#0039A6] dark:stroke-[#60A5FA]" strokeWidth="1.75" strokeLinecap="round" />
+      <line x1="98" y1="74" x2="30" y2="56" className="stroke-[#0039A6] dark:stroke-[#60A5FA]" strokeWidth="1.75" strokeLinecap="round" />
       <line x1="104" y1="81" x2="46" y2="112" stroke="#D52B1E" strokeWidth="1.75" strokeLinecap="round" />
-      <line x1="118" y1="80" x2="72" y2="122" stroke="#0039A6" strokeWidth="1.75" strokeLinecap="round" />
+      <line x1="118" y1="80" x2="72" y2="122" className="stroke-[#0039A6] dark:stroke-[#60A5FA]" strokeWidth="1.75" strokeLinecap="round" />
 
       {/* Satellite pressurized sphere & equatorial seam */}
-      <circle cx="110" cy="70" r="18" fill="#FFFFFF" stroke="#0039A6" strokeWidth="2" />
+      <circle
+        cx="110"
+        cy="70"
+        r="18"
+        className="fill-white dark:fill-[#0A1224] stroke-[#0039A6] dark:stroke-[#60A5FA]"
+        strokeWidth="2"
+      />
       <path d="M92 70H128" stroke="#D52B1E" strokeWidth="1.75" />
       <circle cx="110" cy="70" r="4.5" fill="#D52B1E" />
     </svg>
@@ -225,17 +242,17 @@ export function PortfolioView({ data }: PortfolioViewProps) {
                 </div>
 
                 <h1
-                  className="dossier-heading text-[#0039A6] leading-[1.08] mb-5"
+                  className="dossier-heading text-[#0039A6] dark:text-[#F8FAFC] leading-[1.08] mb-5"
                   style={{ fontSize: 'clamp(2rem, 3.6vw, 3.35rem)', textWrap: 'balance' }}
                 >
                   {data.profile.headline}
                 </h1>
 
                 {/* Tsiolkovsky Epigraph & OKB-1 Engineering Bureau Telemetry Strip */}
-                <div className="mb-6 rounded-[2px] border-[1.5px] border-[#0039A6] bg-white p-3.5 sm:px-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                  <blockquote className="text-xs sm:text-[13px] font-mono text-[#0D1B2A] leading-snug italic">
+                <div className="mb-6 rounded-[2px] border-[1.5px] border-[#0039A6] dark:border-[#3B82F6] bg-white dark:bg-[#0A1224]/90 p-3.5 sm:px-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <blockquote className="text-xs sm:text-[13px] font-mono text-[#0D1B2A] dark:text-[#E2E8F0] leading-snug italic">
                     “Earth is the cradle of humanity, but one cannot remain in the cradle forever.”
-                    <span className="not-italic font-semibold text-[#D52B1E] ml-1.5">— K. Tsiolkovsky</span>
+                    <span className="not-italic font-semibold text-[#D52B1E] dark:text-[#F87171] ml-1.5">— K. Tsiolkovsky</span>
                   </blockquote>
                   <span className="telemetry-stamp whitespace-nowrap shrink-0 self-start sm:self-center">
                     <span className="signal-led inline-block w-1.5 h-1.5 rounded-full bg-[#D52B1E]" aria-hidden="true" />
@@ -243,21 +260,21 @@ export function PortfolioView({ data }: PortfolioViewProps) {
                   </span>
                 </div>
 
-                <p className="text-base sm:text-[17px] leading-[1.65] text-[#1E293B] max-w-[62ch] mb-8">
+                <p className="text-base sm:text-[17px] leading-[1.65] text-[#1E293B] dark:text-[#CBD5E1] max-w-[62ch] mb-8">
                   {data.profile.summary}
                 </p>
               </div>
 
-              <div className="flex flex-wrap items-center gap-4 pt-2">
+              <div className="flex flex-wrap items-center gap-3.5 pt-2">
                 <a
                   href="#projects"
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-[2px] border-[1.5px] border-[#0039A6] bg-[#0039A6] text-white font-mono text-xs font-semibold uppercase tracking-wider hover:bg-[#002D85] hover:shadow-[4px_4px_0px_#D52B1E] transition-all whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0039A6]"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-[2px] border-[1.5px] border-[#0039A6] dark:border-[#60A5FA] bg-[#0039A6] text-white font-mono text-xs font-semibold uppercase tracking-wider hover:bg-[#002D85] hover:shadow-[4px_4px_0px_#D52B1E] transition-all whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0039A6]"
                 >
                   {ui.heroPrimaryCta}
                 </a>
                 <a
                   href="#contact"
-                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-[2px] border-[1.5px] border-[#0039A6] bg-white text-[#D52B1E] font-mono text-xs font-semibold uppercase tracking-wider hover:bg-[#D52B1E] hover:text-white hover:shadow-[4px_4px_0px_#0039A6] transition-all whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D52B1E]"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-[2px] border-[1.5px] border-[#0039A6] dark:border-[#60A5FA] bg-white dark:bg-[#0A1224] text-[#0039A6] dark:text-[#E2E8F0] font-mono text-xs font-semibold uppercase tracking-wider hover:bg-[#0039A6] hover:text-white dark:hover:bg-[#1E3A8A] hover:shadow-[4px_4px_0px_#D52B1E] transition-all whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0039A6]"
                 >
                   {ui.contactHeading}
                 </a>
@@ -265,7 +282,7 @@ export function PortfolioView({ data }: PortfolioViewProps) {
             </div>
 
             <div className="lg:col-span-5">
-              <div className="h-full min-h-[280px] lg:min-h-[380px] rounded-[2px] overflow-hidden border-[1.5px] border-[#0039A6] bg-[#0D1B2A] shadow-[6px_6px_0px_#D52B1E] flex flex-col">
+              <div className="h-full min-h-[280px] lg:min-h-[380px] rounded-[2px] overflow-hidden border-[1.5px] border-[#0039A6] dark:border-[#3B82F6] bg-[#0D1B2A] shadow-[6px_6px_0px_#D52B1E] flex flex-col">
                 <div className="flex-1 overflow-hidden">
                   <ResilientImage
                     src={sanitizeUrl(data.profile.heroImageUrl)}
@@ -284,16 +301,16 @@ export function PortfolioView({ data }: PortfolioViewProps) {
           </div>
 
           {/* Full-Width 4-Column Proof Strip */}
-          <div className="mt-14 pt-8 border-t-[1.5px] border-[#0039A6] grid grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="mt-14 pt-8 border-t-[1.5px] border-[#0039A6] dark:border-[#3B82F6] grid grid-cols-2 lg:grid-cols-4 gap-6">
             {data.metrics.map((metric) => (
               <div key={metric.id} className="telemetry-card p-5 space-y-1.5">
-                <div className="font-display text-3xl sm:text-4xl tracking-wider text-[#D52B1E] tabular-nums">
+                <div className="font-display text-3xl sm:text-4xl tracking-wider text-[#D52B1E] dark:text-[#F87171] tabular-nums">
                   {metric.value}
                 </div>
-                <div className="text-sm font-bold text-[#0039A6] uppercase tracking-wide font-mono">
+                <div className="text-sm font-bold text-[#0039A6] dark:text-[#93C5FD] uppercase tracking-wide font-mono">
                   {metric.label}
                 </div>
-                <p className="text-xs leading-relaxed text-[#334155]">{metric.context}</p>
+                <p className="text-xs leading-relaxed text-[#334155] dark:text-[#CBD5E1]">{metric.context}</p>
               </div>
             ))}
           </div>
@@ -308,16 +325,16 @@ export function PortfolioView({ data }: PortfolioViewProps) {
         <div className="max-w-[1200px] mx-auto px-6 py-16 lg:py-20 relative z-10">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
             <div>
-              <p className="text-xs font-mono font-semibold uppercase tracking-widest text-[#D52B1E] mb-2">
+              <p className="text-xs font-mono font-semibold uppercase tracking-widest text-[#D52B1E] dark:text-[#F87171] mb-2">
                 {ui.projectsKicker}
               </p>
-              <h2 className="dossier-heading text-2xl sm:text-3xl text-[#0039A6]">
+              <h2 className="dossier-heading text-2xl sm:text-3xl text-[#0039A6] dark:text-[#F8FAFC]">
                 {ui.projectsHeading}
               </h2>
             </div>
 
             <div
-              className="inline-flex flex-wrap items-center gap-1 p-1 bg-white rounded-[2px] border-[1.5px] border-[#0039A6] self-start md:self-auto"
+              className="inline-flex flex-wrap items-center gap-1 p-1 bg-white dark:bg-[#0A1224] rounded-[2px] border-[1.5px] border-[#0039A6] dark:border-[#3B82F6] self-start md:self-auto"
               role="tablist"
               aria-label="Filter projects by category"
             >
@@ -332,7 +349,7 @@ export function PortfolioView({ data }: PortfolioViewProps) {
                     className={`px-3 py-1.5 font-mono text-xs uppercase tracking-wider font-medium rounded-[2px] transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0039A6] ${
                       filter === tab
                         ? 'bg-[#0039A6] text-white'
-                        : 'text-[#1E293B] hover:text-[#D52B1E]'
+                        : 'text-[#1E293B] dark:text-[#CBD5E1] hover:text-[#D52B1E] dark:hover:text-[#F87171]'
                     }`}
                   >
                     {tab === 'All' ? ui.projectsAllLabel : tab}
@@ -363,7 +380,7 @@ export function PortfolioView({ data }: PortfolioViewProps) {
                 }`}
               >
                 <div
-                  className={`overflow-hidden bg-[#E2E8F0] border-b-[1.5px] border-[#0039A6] ${
+                  className={`overflow-hidden bg-[#E2E8F0] dark:bg-[#0D1B2A] border-b-[1.5px] border-[#0039A6] dark:border-[#3B82F6] ${
                     filter === 'All' && idx === 0 && filteredProjects.length >= 3
                       ? 'lg:col-span-7 lg:border-b-0 lg:border-r-[1.5px] aspect-[16/10] lg:aspect-auto lg:min-h-[320px]'
                       : 'aspect-[4/3]'
@@ -378,7 +395,7 @@ export function PortfolioView({ data }: PortfolioViewProps) {
                 </div>
 
                 <div
-                  className={`p-6 sm:p-7 flex flex-col justify-between bg-white ${
+                  className={`p-6 sm:p-7 flex flex-col justify-between bg-white dark:bg-transparent ${
                     filter === 'All' && idx === 0 && filteredProjects.length >= 3 ? 'lg:col-span-5' : ''
                   }`}
                 >
@@ -388,24 +405,24 @@ export function PortfolioView({ data }: PortfolioViewProps) {
                         <span className="text-[#D52B1E]" aria-hidden="true">◉</span>
                         <span>[{project.category} // {project.date}]</span>
                       </span>
-                      <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-[#D52B1E]">
+                      <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-[#D52B1E] dark:text-[#F87171]">
                         GOST-ECE // VERIFIED
                       </span>
                     </div>
-                    <h3 className="dossier-heading text-lg sm:text-xl text-[#0039A6] mb-3 group-hover:text-[#D52B1E] transition-colors">
+                    <h3 className="dossier-heading text-lg sm:text-xl text-[#0039A6] dark:text-[#F8FAFC] mb-3 group-hover:text-[#D52B1E] dark:group-hover:text-[#F87171] transition-colors">
                       {project.title}
                     </h3>
-                    <p className="text-sm leading-relaxed text-[#1E293B] mb-5">
+                    <p className="text-sm leading-relaxed text-[#1E293B] dark:text-[#CBD5E1] mb-5">
                       {project.summary}
                     </p>
                   </div>
 
-                  <div className="pt-4 border-t border-[#CBD5E1] flex items-center justify-between gap-4">
-                    <div className="text-xs font-mono text-[#334155] truncate">
+                  <div className="pt-4 border-t border-[#CBD5E1] dark:border-[#1E3A5F] flex items-center justify-between gap-4">
+                    <div className="text-xs font-mono text-[#334155] dark:text-[#94A3B8] truncate">
                       {project.technologies.slice(0, 4).join(' · ')}
                       {project.technologies.length > 4 ? ` · +${project.technologies.length - 4}` : ''}
                     </div>
-                    <span className="inline-flex items-center gap-1 font-mono text-xs font-bold uppercase tracking-wider text-[#D52B1E] whitespace-nowrap shrink-0">
+                    <span className="inline-flex items-center gap-1 font-mono text-xs font-bold uppercase tracking-wider text-[#D52B1E] dark:text-[#F87171] whitespace-nowrap shrink-0">
                       {ui.projectsDetailsLabel} <ArrowUpRight className="w-3.5 h-3.5" />
                     </span>
                   </div>
@@ -419,14 +436,14 @@ export function PortfolioView({ data }: PortfolioViewProps) {
       <RfCarrierWaveDivider />
 
       {/* 02. Experience */}
-      <section id="experience" className="bg-white relative overflow-hidden">
+      <section id="experience" className="bg-white dark:bg-[#050A18] dark:night-starfield relative overflow-hidden">
         <RocketEquationWatermark />
         <div className="max-w-[1200px] mx-auto px-6 py-16 lg:py-20 relative z-10">
           <div className="mb-12">
-            <p className="text-xs font-mono font-semibold uppercase tracking-widest text-[#D52B1E] mb-2">
+            <p className="text-xs font-mono font-semibold uppercase tracking-widest text-[#D52B1E] dark:text-[#F87171] mb-2">
               {ui.experienceKicker}
             </p>
-            <h2 className="dossier-heading text-2xl sm:text-3xl text-[#0039A6]">
+            <h2 className="dossier-heading text-2xl sm:text-3xl text-[#0039A6] dark:text-[#F8FAFC]">
               {ui.experienceHeading}
             </h2>
           </div>
@@ -443,18 +460,18 @@ export function PortfolioView({ data }: PortfolioViewProps) {
                       <span className="text-[#D52B1E]" aria-hidden="true">★</span>
                       <span>[{String(index + 1).padStart(2, '0')} // {exp.period}]</span>
                     </div>
-                    <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-[#0039A6] border border-[#0039A6]/40 px-1.5 py-0.5 rounded-[2px]">
+                    <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-[#0039A6] dark:text-[#93C5FD] border border-[#0039A6]/40 dark:border-[#3B82F6]/60 px-1.5 py-0.5 rounded-[2px]">
                       {exp.period.toLowerCase().includes('present') ? 'NII-LAB // ACTIVE' : 'NII-FIELD // LOGGED'}
                     </span>
                   </div>
-                  <h3 className="dossier-heading text-xl text-[#0039A6] pt-1">{exp.role}</h3>
-                  <div className="text-sm font-bold font-mono text-[#D52B1E]">{exp.organization}</div>
-                  <div className="text-xs font-mono text-[#475569]">{exp.location}</div>
+                  <h3 className="dossier-heading text-xl text-[#0039A6] dark:text-[#F8FAFC] pt-1">{exp.role}</h3>
+                  <div className="text-sm font-bold font-mono text-[#D52B1E] dark:text-[#F87171]">{exp.organization}</div>
+                  <div className="text-xs font-mono text-[#475569] dark:text-[#94A3B8]">{exp.location}</div>
                 </div>
 
                 <ul className="lg:col-span-8 space-y-3">
                   {exp.highlights.map((item, i) => (
-                    <li key={i} className="text-[15px] leading-relaxed text-[#0D1B2A] flex items-start gap-3">
+                    <li key={i} className="text-[15px] leading-relaxed text-[#0D1B2A] dark:text-[#E2E8F0] flex items-start gap-3">
                       <span className="font-mono text-xs text-[#D52B1E] mt-1 select-none" aria-hidden="true">
                         ★
                       </span>
@@ -475,7 +492,7 @@ export function PortfolioView({ data }: PortfolioViewProps) {
         <ParabolicAntennaWatermark />
         <div className="max-w-[1200px] mx-auto px-6 py-16 lg:py-20 relative z-10">
           {/* Constructivist Engineering Banner */}
-          <div className="mb-8 rounded-[2px] border-[1.5px] border-[#0039A6] bg-[#0039A6] text-white px-5 py-3 shadow-[4px_4px_0px_#D52B1E] flex flex-wrap items-center justify-between gap-3">
+          <div className="mb-8 rounded-[2px] border-[1.5px] border-[#0039A6] dark:border-[#3B82F6] bg-[#0039A6] dark:bg-[#0D214F] text-white px-5 py-3 shadow-[4px_4px_0px_#D52B1E] flex flex-wrap items-center justify-between gap-3">
             <span className="font-display text-sm sm:text-base tracking-[0.18em] uppercase">
               PRECISION · TELEMETRY · CONTROL
             </span>
@@ -485,10 +502,10 @@ export function PortfolioView({ data }: PortfolioViewProps) {
           </div>
 
           <div className="mb-12">
-            <p className="text-xs font-mono font-semibold uppercase tracking-widest text-[#D52B1E] mb-2">
+            <p className="text-xs font-mono font-semibold uppercase tracking-widest text-[#D52B1E] dark:text-[#F87171] mb-2">
               {ui.skillsKicker}
             </p>
-            <h2 className="dossier-heading text-2xl sm:text-3xl text-[#0039A6]">
+            <h2 className="dossier-heading text-2xl sm:text-3xl text-[#0039A6] dark:text-[#F8FAFC]">
               {ui.skillsHeading}
             </h2>
           </div>
@@ -496,17 +513,17 @@ export function PortfolioView({ data }: PortfolioViewProps) {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {data.skills.map((group, sIdx) => (
               <div key={group.id} className="telemetry-card p-5">
-                <div className="flex items-center justify-between gap-2 pb-2.5 mb-3 border-b border-[#CBD5E1]">
-                  <h3 className="dossier-heading text-sm text-[#0039A6]">
+                <div className="flex items-center justify-between gap-2 pb-2.5 mb-3 border-b border-[#CBD5E1] dark:border-[#1E3A5F]">
+                  <h3 className="dossier-heading text-sm text-[#0039A6] dark:text-[#93C5FD]">
                     {group.category}
                   </h3>
-                  <span className="font-mono text-[10px] font-bold text-[#D52B1E] tabular-nums">
+                  <span className="font-mono text-[10px] font-bold text-[#D52B1E] dark:text-[#F87171] tabular-nums">
                     G-{String(sIdx + 1).padStart(2, '0')}
                   </span>
                 </div>
                 <ul className="space-y-1.5">
                   {group.items.map((skill, idx) => (
-                    <li key={idx} className="text-sm text-[#1E293B] leading-relaxed flex items-start gap-2">
+                    <li key={idx} className="text-sm text-[#1E293B] dark:text-[#E2E8F0] leading-relaxed flex items-start gap-2">
                       <span className="text-[11px] text-[#D52B1E] mt-0.5 select-none" aria-hidden="true">
                         ◉
                       </span>
@@ -523,14 +540,14 @@ export function PortfolioView({ data }: PortfolioViewProps) {
       <RfCarrierWaveDivider />
 
       {/* 04. Education */}
-      <section id="education" className="bg-white relative overflow-hidden">
+      <section id="education" className="bg-white dark:bg-[#050A18] dark:night-starfield relative overflow-hidden">
         <RocketEquationWatermark />
         <div className="max-w-[1200px] mx-auto px-6 py-16 lg:py-20 relative z-10">
           <div className="mb-10">
-            <p className="text-xs font-mono font-semibold uppercase tracking-widest text-[#D52B1E] mb-2">
+            <p className="text-xs font-mono font-semibold uppercase tracking-widest text-[#D52B1E] dark:text-[#F87171] mb-2">
               {ui.educationKicker}
             </p>
-            <h2 className="dossier-heading text-2xl sm:text-3xl text-[#0039A6]">
+            <h2 className="dossier-heading text-2xl sm:text-3xl text-[#0039A6] dark:text-[#F8FAFC]">
               {ui.educationHeading}
             </h2>
           </div>
@@ -547,17 +564,17 @@ export function PortfolioView({ data }: PortfolioViewProps) {
                       <span className="text-[#D52B1E]" aria-hidden="true">◉</span>
                       <span>[ORBIT // {edu.period}]</span>
                     </div>
-                    <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-[#0039A6]">
+                    <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-[#0039A6] dark:text-[#93C5FD]">
                       GOST // CERTIFIED
                     </span>
                   </div>
-                  <h3 className="dossier-heading text-base sm:text-lg text-[#0039A6] leading-snug mb-2">
+                  <h3 className="dossier-heading text-base sm:text-lg text-[#0039A6] dark:text-[#F8FAFC] leading-snug mb-2">
                     {edu.degree}
                   </h3>
-                  <p className="text-sm text-[#1E293B] font-medium">{edu.institution}</p>
-                  <p className="text-xs font-mono text-[#475569] mt-1">{edu.location}</p>
+                  <p className="text-sm text-[#1E293B] dark:text-[#E2E8F0] font-medium">{edu.institution}</p>
+                  <p className="text-xs font-mono text-[#475569] dark:text-[#94A3B8] mt-1">{edu.location}</p>
                 </div>
-                <div className="pt-3 border-t border-[#CBD5E1] text-xs font-mono font-bold text-[#D52B1E] tabular-nums uppercase tracking-wider">
+                <div className="pt-3 border-t border-[#CBD5E1] dark:border-[#1E3A5F] text-xs font-mono font-bold text-[#D52B1E] dark:text-[#F87171] tabular-nums uppercase tracking-wider">
                   {edu.score}
                 </div>
               </div>
@@ -573,10 +590,10 @@ export function PortfolioView({ data }: PortfolioViewProps) {
         <SputnikBlueprintWatermark />
         <div className="max-w-[1200px] mx-auto px-6 py-16 lg:py-20 relative z-10">
           <div className="mb-12">
-            <p className="text-xs font-mono font-semibold uppercase tracking-widest text-[#D52B1E] mb-2">
+            <p className="text-xs font-mono font-semibold uppercase tracking-widest text-[#D52B1E] dark:text-[#F87171] mb-2">
               {ui.activitiesKicker}
             </p>
-            <h2 className="dossier-heading text-2xl sm:text-3xl text-[#0039A6]">
+            <h2 className="dossier-heading text-2xl sm:text-3xl text-[#0039A6] dark:text-[#F8FAFC]">
               {ui.activitiesHeading}
             </h2>
           </div>
@@ -584,15 +601,15 @@ export function PortfolioView({ data }: PortfolioViewProps) {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
             {/* Hackathons */}
             <div className="lg:col-span-6 telemetry-card p-6 sm:p-7 space-y-6">
-              <h3 className="dossier-heading text-lg text-[#0039A6] pb-3 border-b-[1.5px] border-[#0039A6]">
+              <h3 className="dossier-heading text-lg text-[#0039A6] dark:text-[#93C5FD] pb-3 border-b-[1.5px] border-[#0039A6] dark:border-[#3B82F6]">
                 {ui.hackathonsSubheading}
               </h3>
               <div className="space-y-6">
                 {data.hackathons.map((hack, idx) => (
                   <div key={hack.id} className="space-y-1.5">
                     <div className="flex items-baseline justify-between gap-4">
-                      <h4 className="text-base font-bold text-[#0D1B2A]">
-                        <span className="font-mono text-[#D52B1E] mr-1.5">
+                      <h4 className="text-base font-bold text-[#0D1B2A] dark:text-[#F8FAFC]">
+                        <span className="font-mono text-[#D52B1E] dark:text-[#F87171] mr-1.5">
                           {String(idx + 1).padStart(2, '0')}.
                         </span>
                         {hack.title}
@@ -601,7 +618,7 @@ export function PortfolioView({ data }: PortfolioViewProps) {
                         [{hack.year}]
                       </span>
                     </div>
-                    <p className="text-sm text-[#334155] leading-relaxed">{hack.description}</p>
+                    <p className="text-sm text-[#334155] dark:text-[#CBD5E1] leading-relaxed">{hack.description}</p>
                   </div>
                 ))}
               </div>
@@ -610,31 +627,31 @@ export function PortfolioView({ data }: PortfolioViewProps) {
             {/* Events & Extracurriculars */}
             <div className="lg:col-span-6 telemetry-card p-6 sm:p-7 space-y-8">
               <div className="space-y-5">
-                <h3 className="dossier-heading text-lg text-[#0039A6] pb-3 border-b-[1.5px] border-[#0039A6]">
+                <h3 className="dossier-heading text-lg text-[#0039A6] dark:text-[#93C5FD] pb-3 border-b-[1.5px] border-[#0039A6] dark:border-[#3B82F6]">
                   {ui.eventsSubheading}
                 </h3>
                 <div className="space-y-5">
                   {data.events.map((ev) => (
                     <div key={ev.id} className="space-y-1.5">
                       <div className="flex items-baseline justify-between gap-4">
-                        <h4 className="text-base font-bold text-[#0D1B2A]">{ev.title}</h4>
+                        <h4 className="text-base font-bold text-[#0D1B2A] dark:text-[#F8FAFC]">{ev.title}</h4>
                         <span className="telemetry-stamp tabular-nums whitespace-nowrap shrink-0">
                           [{ev.date}]
                         </span>
                       </div>
-                      <p className="text-sm text-[#334155] leading-relaxed">{ev.description}</p>
+                      <p className="text-sm text-[#334155] dark:text-[#CBD5E1] leading-relaxed">{ev.description}</p>
                     </div>
                   ))}
                 </div>
               </div>
 
               <div className="space-y-4">
-                <h3 className="dossier-heading text-lg text-[#0039A6] pb-3 border-b-[1.5px] border-[#0039A6]">
+                <h3 className="dossier-heading text-lg text-[#0039A6] dark:text-[#93C5FD] pb-3 border-b-[1.5px] border-[#0039A6] dark:border-[#3B82F6]">
                   {ui.extracurricularsSubheading}
                 </h3>
                 <ul className="space-y-2.5">
                   {data.extracurriculars.map((item, idx) => (
-                    <li key={idx} className="text-sm text-[#1E293B] leading-relaxed flex items-start gap-2.5">
+                    <li key={idx} className="text-sm text-[#1E293B] dark:text-[#E2E8F0] leading-relaxed flex items-start gap-2.5">
                       <span className="font-mono text-xs text-[#D52B1E] mt-0.5 select-none" aria-hidden="true">
                         ★
                       </span>
@@ -644,20 +661,20 @@ export function PortfolioView({ data }: PortfolioViewProps) {
                 </ul>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-4 border-t border-[#CBD5E1]">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-4 border-t border-[#CBD5E1] dark:border-[#1E3A5F]">
                 <div>
-                  <h4 className="text-xs font-mono font-semibold uppercase tracking-wider text-[#D52B1E] mb-1.5">
+                  <h4 className="text-xs font-mono font-semibold uppercase tracking-wider text-[#D52B1E] dark:text-[#F87171] mb-1.5">
                     {ui.languagesLabel}
                   </h4>
-                  <p className="text-sm font-bold text-[#0039A6]">
+                  <p className="text-sm font-bold text-[#0039A6] dark:text-[#93C5FD]">
                     {data.languages.join(' · ')}
                   </p>
                 </div>
                 <div>
-                  <h4 className="text-xs font-mono font-semibold uppercase tracking-wider text-[#D52B1E] mb-1.5">
+                  <h4 className="text-xs font-mono font-semibold uppercase tracking-wider text-[#D52B1E] dark:text-[#F87171] mb-1.5">
                     {ui.hobbiesLabel}
                   </h4>
-                  <p className="text-sm text-[#1E293B] leading-relaxed">
+                  <p className="text-sm text-[#1E293B] dark:text-[#E2E8F0] leading-relaxed">
                     {data.hobbies.join(' · ')}
                   </p>
                 </div>
@@ -668,12 +685,12 @@ export function PortfolioView({ data }: PortfolioViewProps) {
       </section>
 
       {/* Contact & Footer */}
-      <footer id="contact" className="bg-[#0D1B2A] text-white">
+      <footer id="contact" className="bg-[#0D1B2A] dark:bg-[#050A18] dark:night-starfield text-white">
         <RfCarrierWaveDivider />
 
         <div className="max-w-[1200px] mx-auto px-6 py-14 lg:py-16">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-            <div className="lg:col-span-6 space-y-3">
+            <div className="lg:col-span-6 space-y-4">
               <h2 className="dossier-heading text-2xl text-white">
                 {ui.contactHeading}
               </h2>
@@ -683,7 +700,7 @@ export function PortfolioView({ data }: PortfolioViewProps) {
             </div>
 
             <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div className="rounded-[2px] border-[1.5px] border-[#0039A6] bg-[#132338] p-4 flex items-center justify-between gap-3 hover:shadow-[4px_4px_0px_#D52B1E] transition-shadow">
+              <div className="rounded-[2px] border-[1.5px] border-[#0039A6] dark:border-[#3B82F6] bg-[#132338] dark:bg-[#0A1224]/90 p-4 flex items-center justify-between gap-3 hover:shadow-[4px_4px_0px_#D52B1E] transition-shadow">
                 <a
                   href={`mailto:${data.profile.email}`}
                   className="inline-flex items-center gap-2.5 text-sm font-mono text-white hover:text-[#93C5FD] truncate"
@@ -704,7 +721,7 @@ export function PortfolioView({ data }: PortfolioViewProps) {
 
               <a
                 href={`tel:${data.profile.phone.replace(/\s+/g, '')}`}
-                className="rounded-[2px] border-[1.5px] border-[#0039A6] bg-[#132338] p-4 inline-flex items-center gap-2.5 text-sm font-mono text-white hover:shadow-[4px_4px_0px_#D52B1E] transition-shadow"
+                className="rounded-[2px] border-[1.5px] border-[#0039A6] dark:border-[#3B82F6] bg-[#132338] dark:bg-[#0A1224]/90 p-4 inline-flex items-center gap-2.5 text-sm font-mono text-white hover:shadow-[4px_4px_0px_#D52B1E] transition-shadow"
               >
                 <Phone className="w-4 h-4 text-[#93C5FD] shrink-0" />
                 <span className="tabular-nums">{data.profile.phone}</span>
@@ -714,13 +731,13 @@ export function PortfolioView({ data }: PortfolioViewProps) {
                 href={linkedinHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="rounded-[2px] border-[1.5px] border-[#0039A6] bg-[#132338] p-4 inline-flex items-center justify-between gap-2 text-sm font-mono text-white hover:shadow-[4px_4px_0px_#D52B1E] transition-shadow"
+                className="rounded-[2px] border-[1.5px] border-[#0039A6] dark:border-[#3B82F6] bg-[#132338] dark:bg-[#0A1224]/90 p-4 inline-flex items-center justify-between gap-2 text-sm font-mono text-white hover:shadow-[4px_4px_0px_#D52B1E] transition-shadow"
               >
                 <span className="truncate">{data.profile.linkedinLabel}</span>
                 <ArrowUpRight className="w-4 h-4 text-[#93C5FD] shrink-0" />
               </a>
 
-              <div className="rounded-[2px] border-[1.5px] border-[#0039A6] bg-[#132338] p-4 inline-flex items-center gap-2.5 text-sm font-mono text-[#CBD5E1]">
+              <div className="rounded-[2px] border-[1.5px] border-[#0039A6] dark:border-[#3B82F6] bg-[#132338] dark:bg-[#0A1224]/90 p-4 inline-flex items-center gap-2.5 text-sm font-mono text-[#CBD5E1]">
                 <MapPin className="w-4 h-4 text-[#D52B1E] shrink-0" />
                 <span>{data.profile.location}</span>
               </div>
@@ -756,10 +773,10 @@ export function PortfolioView({ data }: PortfolioViewProps) {
           onClick={() => setSelectedProject(null)}
         >
           <div
-            className="bg-white rounded-[2px] max-w-3xl w-full max-h-[90vh] overflow-y-auto border-2 border-[#0039A6] shadow-[8px_8px_0px_#D52B1E]"
+            className="bg-white dark:bg-[#0A1224] rounded-[2px] max-w-3xl w-full max-h-[90vh] overflow-y-auto border-2 border-[#0039A6] dark:border-[#3B82F6] shadow-[8px_8px_0px_#D52B1E]"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="relative aspect-[16/9] bg-[#E2E8F0]">
+            <div className="relative aspect-[16/9] bg-[#E2E8F0] dark:bg-[#0D1B2A]">
               <ResilientImage
                 src={sanitizeUrl(selectedProject.imageUrl)}
                 alt={selectedProject.title}
@@ -770,7 +787,7 @@ export function PortfolioView({ data }: PortfolioViewProps) {
                 type="button"
                 onClick={() => setSelectedProject(null)}
                 aria-label="Close project details"
-                className="absolute top-4 right-4 w-10 h-10 rounded-[2px] bg-white text-[#0039A6] border-[1.5px] border-[#0039A6] flex items-center justify-center hover:bg-[#D52B1E] hover:text-white hover:border-[#D52B1E] transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-[#0039A6]"
+                className="absolute top-4 right-4 w-10 h-10 rounded-[2px] bg-white dark:bg-[#0A1224] text-[#0039A6] dark:text-[#F8FAFC] border-[1.5px] border-[#0039A6] dark:border-[#3B82F6] flex items-center justify-center hover:bg-[#D52B1E] hover:text-white hover:border-[#D52B1E] transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-[#0039A6]"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -787,19 +804,19 @@ export function PortfolioView({ data }: PortfolioViewProps) {
               </div>
               <h3
                 id="project-modal-title"
-                className="dossier-heading text-xl sm:text-2xl text-[#0039A6]"
+                className="dossier-heading text-xl sm:text-2xl text-[#0039A6] dark:text-[#F8FAFC]"
               >
                 {selectedProject.title}
               </h3>
-              <p className="text-base leading-relaxed text-[#1E293B]">
+              <p className="text-base leading-relaxed text-[#1E293B] dark:text-[#CBD5E1]">
                 {selectedProject.details || selectedProject.summary}
               </p>
 
-              <div className="pt-4 border-t border-[#CBD5E1]">
-                <div className="text-xs font-mono uppercase tracking-wider text-[#D52B1E] font-semibold mb-2">
+              <div className="pt-4 border-t border-[#CBD5E1] dark:border-[#1E3A5F]">
+                <div className="text-xs font-mono uppercase tracking-wider text-[#D52B1E] dark:text-[#F87171] font-semibold mb-2">
                   {ui.projectsTechHeading}
                 </div>
-                <div className="text-sm font-mono font-medium text-[#0039A6]">
+                <div className="text-sm font-mono font-medium text-[#0039A6] dark:text-[#93C5FD]">
                   {selectedProject.technologies.join(' · ')}
                 </div>
               </div>

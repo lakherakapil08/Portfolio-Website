@@ -94,6 +94,7 @@ interface UiTextConfig {
   extracurricularsSubheading: string;
   languagesLabel: string;
   hobbiesLabel: string;
+  downloadResumeLabel: string;
   contactHeading: string;
   contactDescription: string;
 }
@@ -111,6 +112,8 @@ interface PortfolioData {
     linkedinLabel: string;
     heroImageUrl: string;
     heroImageCaption: string;
+    resumeUrl: string;
+    resumeFileName: string;
   };
   uiText: UiTextConfig;
   metrics: HeroMetric[];
@@ -128,7 +131,9 @@ interface PortfolioData {
 const GITHUB_OWNER = 'lakherakapil08';
 const GITHUB_REPO = 'Portfolio-Website';
 const GITHUB_FILE_PATH = 'src/data/defaultPortfolio.ts';
+const GITHUB_RESUME_PATH = 'public/Kapil_Lakhera_Resume.pdf';
 const GITHUB_BRANCH = 'main';
+const MAX_RESUME_BYTES = 3.5 * 1024 * 1024;
 
 function constantTimeEqual(a: string, b: string): boolean {
   const digestA = crypto.createHash('sha256').update(a).digest();
@@ -195,6 +200,7 @@ const FALLBACK_UI_TEXT: UiTextConfig = {
   extracurricularsSubheading: 'Extracurricular Leadership',
   languagesLabel: 'Languages',
   hobbiesLabel: 'Hobbies & Interests',
+  downloadResumeLabel: 'Download Resume',
   contactHeading: 'Establish Communication',
   contactDescription:
     'Open to embedded systems engineering collaborations, ATL/STEM lab consulting, and aerospace-inspired hardware prototyping.'
@@ -243,6 +249,7 @@ function sanitizePortfolioPayload(input: Record<string, unknown>): PortfolioData
     ),
     languagesLabel: asString(rawUiText.languagesLabel, FALLBACK_UI_TEXT.languagesLabel, 80),
     hobbiesLabel: asString(rawUiText.hobbiesLabel, FALLBACK_UI_TEXT.hobbiesLabel, 80),
+    downloadResumeLabel: asString(rawUiText.downloadResumeLabel, FALLBACK_UI_TEXT.downloadResumeLabel, 60),
     contactHeading: asString(rawUiText.contactHeading, FALLBACK_UI_TEXT.contactHeading, 120),
     contactDescription: asString(rawUiText.contactDescription, FALLBACK_UI_TEXT.contactDescription, 400)
   };
@@ -357,7 +364,9 @@ function sanitizePortfolioPayload(input: Record<string, unknown>): PortfolioData
         asString(rawProfile.heroImageUrl, '/src/assets/images/hero_ussr_space_bench_1795768743420.jpg', 400),
         '/src/assets/images/hero_ussr_space_bench_1795768743420.jpg'
       ),
-      heroImageCaption: asString(rawProfile.heroImageCaption, '', 240)
+      heroImageCaption: asString(rawProfile.heroImageCaption, '', 240),
+      resumeUrl: sanitizeUrl(asString(rawProfile.resumeUrl, '', 400), ''),
+      resumeFileName: asString(rawProfile.resumeFileName, 'Kapil_Lakhera_Resume.pdf', 160)
     },
     uiText,
     metrics,
@@ -459,6 +468,7 @@ export interface UiTextConfig {
   extracurricularsSubheading: string;
   languagesLabel: string;
   hobbiesLabel: string;
+  downloadResumeLabel: string;
   contactHeading: string;
   contactDescription: string;
 }
@@ -476,6 +486,8 @@ export interface PortfolioData {
     linkedinLabel: string;
     heroImageUrl: string;
     heroImageCaption: string;
+    resumeUrl: string;
+    resumeFileName: string;
   };
   uiText: UiTextConfig;
   metrics: HeroMetric[];
@@ -563,6 +575,7 @@ export function sanitizePortfolio(input: unknown): PortfolioData {
     extracurricularsSubheading: asString(rawUiText.extracurricularsSubheading, DEFAULT_UI_TEXT.extracurricularsSubheading, 100),
     languagesLabel: asString(rawUiText.languagesLabel, DEFAULT_UI_TEXT.languagesLabel, 80),
     hobbiesLabel: asString(rawUiText.hobbiesLabel, DEFAULT_UI_TEXT.hobbiesLabel, 80),
+    downloadResumeLabel: asString(rawUiText.downloadResumeLabel, DEFAULT_UI_TEXT.downloadResumeLabel, 60),
     contactHeading: asString(rawUiText.contactHeading, DEFAULT_UI_TEXT.contactHeading, 120),
     contactDescription: asString(rawUiText.contactDescription, DEFAULT_UI_TEXT.contactDescription, 400)
   };
@@ -680,7 +693,12 @@ export function sanitizePortfolio(input: unknown): PortfolioData {
         asString(rawProfile.heroImageUrl, DEFAULT_PORTFOLIO.profile.heroImageUrl, 400),
         DEFAULT_PORTFOLIO.profile.heroImageUrl
       ),
-      heroImageCaption: asString(rawProfile.heroImageCaption, DEFAULT_PORTFOLIO.profile.heroImageCaption, 240)
+      heroImageCaption: asString(rawProfile.heroImageCaption, DEFAULT_PORTFOLIO.profile.heroImageCaption, 240),
+      resumeUrl: sanitizeUrl(
+        asString(rawProfile.resumeUrl, DEFAULT_PORTFOLIO.profile.resumeUrl, 400),
+        ''
+      ),
+      resumeFileName: asString(rawProfile.resumeFileName, DEFAULT_PORTFOLIO.profile.resumeFileName, 160)
     },
     uiText,
     metrics,
@@ -750,9 +768,7 @@ export default async function handler(req: ApiRequest, res: ApiResponse): Promis
   }
 
   const sanitized = sanitizePortfolioPayload(rawPortfolio as Record<string, unknown>);
-  const updatedSource = buildDefaultPortfolioSource(sanitized);
 
-  const contentsUrl = `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/${GITHUB_FILE_PATH}`;
   const githubHeaders = {
     Authorization: `Bearer ${githubToken}`,
     Accept: 'application/vnd.github+json',
@@ -760,9 +776,15 @@ export default async function handler(req: ApiRequest, res: ApiResponse): Promis
     'User-Agent': 'portfolio-workbench-updater'
   };
 
-  let existingSha: string | undefined;
-  try {
-    const getRes = await fetch(`${contentsUrl}?ref=${GITHUB_BRANCH}`, {
+  const commitFileToGithub = async (
+    repoPath: string,
+    base64Content: string,
+    commitMessage: string
+  ): Promise<{ ok: true; commitSha: string } | { ok: false; status: number; error: string }> => {
+    const url = `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/${repoPath}`;
+    let existingSha: string | undefined;
+
+    const getRes = await fetch(`${url}?ref=${GITHUB_BRANCH}`, {
       method: 'GET',
       headers: githubHeaders
     });
@@ -774,41 +796,102 @@ export default async function handler(req: ApiRequest, res: ApiResponse): Promis
       }
     } else if (getRes.status !== 404) {
       const errDetail = (await getRes.json().catch(() => ({}))) as { message?: string };
-      res.status(502).json({
+      return {
+        ok: false,
+        status: 502,
         error: `GitHub lookup failed (${getRes.status})${errDetail.message ? `: ${errDetail.message}` : '.'}`
-      });
-      return;
+      };
     }
 
-    const commitRes = await fetch(contentsUrl, {
+    const putRes = await fetch(url, {
       method: 'PUT',
       headers: {
         ...githubHeaders,
         'Content-Type': 'application/json'
       },
       body: JSON.stringify({
-        message: 'chore: update portfolio data from hidden workbench',
-        content: Buffer.from(updatedSource, 'utf8').toString('base64'),
+        message: commitMessage,
+        content: base64Content,
         branch: GITHUB_BRANCH,
         ...(existingSha ? { sha: existingSha } : {})
       })
     });
 
-    if (!commitRes.ok) {
-      const errDetail = (await commitRes.json().catch(() => ({}))) as { message?: string };
-      res.status(commitRes.status === 409 ? 409 : 502).json({
+    if (!putRes.ok) {
+      const errDetail = (await putRes.json().catch(() => ({}))) as { message?: string };
+      return {
+        ok: false,
+        status: putRes.status === 409 ? 409 : 502,
         error:
-          commitRes.status === 409
+          putRes.status === 409
             ? 'GitHub file changed concurrently. Reload the page and save again.'
-            : `GitHub commit failed (${commitRes.status})${errDetail.message ? `: ${errDetail.message}` : '.'}`
-      });
+            : `GitHub commit failed (${putRes.status})${errDetail.message ? `: ${errDetail.message}` : '.'}`
+      };
+    }
+
+    const putJson = (await putRes.json()) as { commit?: { sha?: string } };
+    return { ok: true, commitSha: putJson.commit?.sha || '' };
+  };
+
+  try {
+    // Optional PDF resume upload
+    if (body.resumeFile !== undefined && body.resumeFile !== null) {
+      if (typeof body.resumeFile !== 'object' || Array.isArray(body.resumeFile)) {
+        res.status(400).json({ error: 'Invalid resumeFile payload.' });
+        return;
+      }
+      const rf = body.resumeFile as Record<string, unknown>;
+      const rawBase64 = typeof rf.contentBase64 === 'string' ? rf.contentBase64.trim() : '';
+      const rawName = typeof rf.fileName === 'string' ? rf.fileName.trim() : 'Kapil_Lakhera_Resume.pdf';
+
+      if (!rawBase64) {
+        res.status(400).json({ error: 'Uploaded resume file content is empty.' });
+        return;
+      }
+
+      const decoded = Buffer.from(rawBase64, 'base64');
+      if (decoded.length === 0 || decoded.length > MAX_RESUME_BYTES) {
+        res.status(400).json({ error: 'Resume PDF must be non-empty and under 3.5 MB.' });
+        return;
+      }
+      if (decoded.subarray(0, 5).toString('ascii') !== '%PDF-') {
+        res.status(400).json({ error: 'Only valid PDF documents are supported for resume upload.' });
+        return;
+      }
+
+      const safeDisplayName = rawName.replace(/[^a-zA-Z0-9._-]+/g, '_').replace(/^\.+/, '');
+      const normalizedFileName = safeDisplayName.toLowerCase().endsWith('.pdf')
+        ? safeDisplayName.slice(0, 120)
+        : `${safeDisplayName.slice(0, 115) || 'Kapil_Lakhera_Resume'}.pdf`;
+
+      const pdfResult = await commitFileToGithub(
+        GITHUB_RESUME_PATH,
+        decoded.toString('base64'),
+        'chore: upload updated resume PDF from hidden workbench'
+      );
+      if (!pdfResult.ok) {
+        res.status(pdfResult.status).json({ error: pdfResult.error });
+        return;
+      }
+
+      sanitized.profile.resumeUrl = '/Kapil_Lakhera_Resume.pdf';
+      sanitized.profile.resumeFileName = normalizedFileName;
+    }
+
+    const updatedSource = buildDefaultPortfolioSource(sanitized);
+    const dataResult = await commitFileToGithub(
+      GITHUB_FILE_PATH,
+      Buffer.from(updatedSource, 'utf8').toString('base64'),
+      'chore: update portfolio data from hidden workbench'
+    );
+    if (!dataResult.ok) {
+      res.status(dataResult.status).json({ error: dataResult.error });
       return;
     }
 
-    const commitJson = (await commitRes.json()) as { commit?: { sha?: string } };
     res.status(200).json({
       ok: true,
-      commitSha: commitJson.commit?.sha || '',
+      commitSha: dataResult.commitSha,
       portfolioData: sanitized,
       message: 'Saved to GitHub! Live site will update in ~30 seconds.'
     });
