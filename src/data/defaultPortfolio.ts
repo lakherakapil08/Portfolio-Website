@@ -157,8 +157,8 @@ export const DEFAULT_PORTFOLIO: PortfolioData = {
     "linkedinLabel": "linkedin.com/in/lakherakapil08/",
     "heroImageUrl": "/src/assets/images/hero_ussr_space_bench_1795768743420.jpg",
     "heroImageCaption": "Aerospace-inspired electronics bench — analog telemetry dials, Lunokhod rover, oscilloscope, and ESP32",
-    "resumeUrl": "",
-    "resumeFileName": "Kapil_Lakhera_Resume.pdf"
+    "resumeUrl": "/Kapil_Lakhera_Resume.pdf",
+    "resumeFileName": "resume.inc_3_.pdf"
   },
   "uiText": {
     "navProjects": "Projects",
